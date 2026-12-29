@@ -1,0 +1,1462 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f1ea">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231b1a17'/%3E%3Cpath d='M32 10l7.2 19.6L59 32l-19.8 2.4L32 54l-7.2-19.6L5 32l19.8-2.4z' fill='%23f4f1ea'/%3E%3C/svg%3E">
+<title>GitHub Top 100 · 每日热度看板</title>
+<meta name="description" content="按总 Star 排序的 GitHub Top 100 项目看板，每天 08:00 自动更新，支持搜索、语言筛选与排序。">
+<script>
+(function () {
+  var theme = 'light';
+  try {
+    var stored = localStorage.getItem('top100-theme');
+    if (stored === 'light' || stored === 'dark') {
+      theme = stored;
+    } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      theme = 'dark';
+    }
+  } catch (error) {}
+  document.documentElement.dataset.theme = theme;
+})();
+</script>
+<style>
+:root {
+  color-scheme: light;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Songti SC", "Noto Serif CJK SC", serif;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+
+  --bg: #f4f1ea;
+  --bg-elev: #fbf9f4;
+  --card: #fffdf8;
+  --ink: #1b1a17;
+  --ink-2: #47443d;
+  --muted: #7b766b;
+  --line: #ded8ca;
+  --line-strong: #c8c0ae;
+  --soft: #f0ebe0;
+  --accent: #d24a22;
+  --accent-ink: #fff8f3;
+  --accent-soft: #f6e2d7;
+  --accent-line: #e8c3b0;
+  --gold: #9a6b09;
+  --gold-soft: #f5e8c8;
+  --gold-line: #e4cf98;
+  --silver: #6c757d;
+  --silver-soft: #eceef0;
+  --bronze: #9a5428;
+  --bronze-soft: #f3e2d4;
+  --up: #18794e;
+  --down: #b3261e;
+  --glow: rgba(210, 74, 34, 0.10);
+  --dot: rgba(27, 26, 23, 0.10);
+  --shadow: 0 1px 2px rgba(27, 26, 23, 0.04), 0 14px 36px rgba(27, 26, 23, 0.08);
+  --shadow-soft: 0 1px 2px rgba(27, 26, 23, 0.04), 0 6px 18px rgba(27, 26, 23, 0.05);
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0e100f;
+  --bg-elev: #131614;
+  --card: #161a18;
+  --ink: #f1eee4;
+  --ink-2: #c6c1b4;
+  --muted: #8e897d;
+  --line: #292e2a;
+  --line-strong: #3d443e;
+  --soft: #1e2420;
+  --accent: #ff7043;
+  --accent-ink: #1c0c05;
+  --accent-soft: #2c1810;
+  --accent-line: #4b2a1c;
+  --gold: #e0ad4f;
+  --gold-soft: #2a2112;
+  --gold-line: #4a3a1d;
+  --silver: #aab3bc;
+  --silver-soft: #20262b;
+  --bronze: #d58b58;
+  --bronze-soft: #2b1d14;
+  --up: #5fd394;
+  --down: #ff7b72;
+  --glow: rgba(255, 112, 67, 0.12);
+  --dot: rgba(255, 255, 255, 0.07);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 18px 44px rgba(0, 0, 0, 0.35);
+  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.25), 0 8px 22px rgba(0, 0, 0, 0.22);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(1100px 620px at 86% -8%, var(--glow), transparent 62%),
+    var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: radial-gradient(var(--dot) 1px, transparent 1px);
+  background-size: 22px 22px;
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.75), transparent 52%);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.75), transparent 52%);
+}
+a { color: inherit; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+svg { display: block; }
+[hidden] { display: none !important; }
+
+.wrap {
+  width: min(1180px, calc(100% - 40px));
+  margin-inline: auto;
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -80px;
+  z-index: 100;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: var(--bg);
+  text-decoration: none;
+  transition: top 0.2s ease;
+}
+.skip-link:focus { top: 12px; }
+
+/* Top bar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--bg);
+  background: color-mix(in srgb, var(--bg) 84%, transparent);
+  -webkit-backdrop-filter: saturate(1.5) blur(16px);
+  backdrop-filter: saturate(1.5) blur(16px);
+  border-bottom: 1px solid var(--line);
+}
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 62px;
+  gap: 16px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none;
+  min-width: 0;
+}
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--ink);
+  color: var(--bg);
+}
+.brand-mark svg { width: 18px; height: 18px; }
+.brand-text { display: flex; flex-direction: column; line-height: 1; }
+.brand-text strong {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+}
+.brand-text span {
+  margin-top: 5px;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.19em;
+  color: var(--muted);
+}
+.topbar-actions { display: flex; align-items: center; gap: 14px; }
+.live-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.live-dot i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--up);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--up) 16%, transparent);
+  animation: pulse 2.6s ease-in-out infinite;
+}
+.jump-link {
+  display: none;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink-2);
+  font-size: 11.5px;
+  line-height: 1.4;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.jump-link:hover { border-color: var(--line-strong); color: var(--ink); }
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.8); }
+}
+.icon-btn {
+  width: 38px;
+  height: 38px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--ink-2);
+  transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+.icon-btn:hover { border-color: var(--line-strong); color: var(--ink); transform: translateY(-1px); }
+.icon-btn svg { width: 17px; height: 17px; }
+html[data-theme="dark"] .icon-sun { display: none; }
+html[data-theme="light"] .icon-moon { display: none; }
+
+/* Hero */
+.hero {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.65fr);
+  align-items: center;
+  gap: 48px;
+  padding-top: 68px;
+  padding-bottom: 38px;
+}
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.eyebrow::before {
+  content: "";
+  width: 26px;
+  height: 1px;
+  background: var(--accent);
+  flex: none;
+}
+.hero h1 {
+  margin: 18px 0 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(48px, 6.6vw, 90px);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+}
+.hero h1 em {
+  color: var(--accent);
+  font-style: italic;
+  font-weight: 500;
+}
+.hero h1 .cn {
+  display: block;
+  margin-top: 16px;
+  font-family: var(--font-sans);
+  font-size: clamp(25px, 3.1vw, 41px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+.lede {
+  max-width: 500px;
+  margin: 20px 0 0;
+  color: var(--ink-2);
+  font-size: 16px;
+  line-height: 1.75;
+}
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: 24px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.meta-item { display: inline-flex; align-items: center; gap: 6px; }
+.meta-item svg { width: 13px; height: 13px; opacity: 0.75; }
+
+.hero-art {
+  position: relative;
+  min-height: 340px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.art-ring {
+  position: absolute;
+  border: 1px dashed var(--line-strong);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.ring-1 { width: min(304px, 84%); aspect-ratio: 1; opacity: 0.85; }
+.ring-2 { width: min(390px, 100%); aspect-ratio: 1; opacity: 0.4; }
+.art-card {
+  position: relative;
+  width: 256px;
+  padding: 20px 20px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 20px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  transform: rotate(2.5deg);
+}
+.art-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.13em;
+  color: var(--muted);
+}
+.art-live { display: inline-flex; align-items: center; gap: 5px; color: var(--accent); }
+.art-live i { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+.art-number {
+  margin-top: 12px;
+  font-family: var(--font-display);
+  font-size: 104px;
+  font-weight: 600;
+  line-height: 0.9;
+  letter-spacing: -0.07em;
+  color: var(--ink);
+}
+.art-sub {
+  margin-top: 8px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.17em;
+  color: var(--muted);
+}
+.art-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 46px;
+  margin-top: 16px;
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--line);
+}
+.art-bars i {
+  flex: 1;
+  height: var(--h);
+  border-radius: 2px 2px 0 0;
+  background: var(--accent);
+  opacity: var(--o, 0.25);
+}
+.art-tag {
+  position: absolute;
+  padding: 7px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  box-shadow: var(--shadow-soft);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.tag-a { top: 34px; left: 4px; transform: rotate(-6deg); }
+.tag-b { right: 0; bottom: 30px; transform: rotate(4deg); color: var(--accent); border-color: var(--accent-line); }
+
+/* Stats */
+.stats {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  margin-top: 10px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--line);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+}
+.stat {
+  min-width: 0;
+  padding: 19px 22px 17px;
+  background: var(--card);
+}
+.stat-label {
+  display: block;
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+.stat strong {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--font-display);
+  font-size: clamp(30px, 3.4vw, 40px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.stat small {
+  display: block;
+  margin-top: 4px;
+  font-size: 10.5px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Board */
+.board {
+  position: relative;
+  z-index: 1;
+  padding-top: 42px;
+  scroll-margin-top: 80px;
+}
+.board-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 18px;
+}
+.board-head h2 {
+  margin: 8px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(27px, 3vw, 36px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+.board-note {
+  margin: 0 0 3px;
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.controls {
+  z-index: 20;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: var(--shadow-soft);
+}
+.search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 46px;
+  padding: 0 12px 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--bg-elev);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.search:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.search > svg { width: 17px; height: 17px; flex: none; color: var(--muted); }
+.search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-size: 14.5px;
+}
+.search input::placeholder { color: var(--muted); opacity: 0.85; }
+.search input::-webkit-search-cancel-button { display: none; }
+.search kbd {
+  flex: none;
+  padding: 2px 7px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--card);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.clear-btn {
+  display: none;
+  width: 26px;
+  height: 26px;
+  flex: none;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--soft);
+  color: var(--ink-2);
+  font-size: 17px;
+  line-height: 1;
+}
+.clear-btn:hover { background: var(--line); color: var(--ink); }
+.search.has-value .clear-btn { display: grid; }
+.search.has-value kbd { display: none; }
+
+.control-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+.chips {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  padding: 2px 38px 2px 1px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 38px), transparent 100%);
+  mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 38px), transparent 100%);
+}
+.chips::-webkit-scrollbar { display: none; }
+.chip {
+  flex: none;
+  padding: 5px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: nowrap;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+.chip:hover { border-color: var(--line-strong); color: var(--ink); }
+.chip[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+  font-weight: 600;
+}
+.sort {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11.5px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.sort select {
+  height: 33px;
+  padding: 0 28px 0 11px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background-color: var(--bg-elev);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%238e897d' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  -webkit-appearance: none;
+  appearance: none;
+  font-size: 12px;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+.sort select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(332px, 1fr));
+  gap: 14px;
+  margin-top: 18px;
+}
+.repo-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 17px 18px 15px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--card);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.repo-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow);
+}
+.repo-card:focus-within { border-color: var(--accent); }
+.repo-card.rank-1 { border-color: var(--gold-line); }
+.repo-card.rank-1::before,
+.repo-card.rank-2::before,
+.repo-card.rank-3::before {
+  content: "";
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  top: -1px;
+  height: 2px;
+  border-radius: 0 0 2px 2px;
+}
+.repo-card.rank-1::before { background: var(--gold); }
+.repo-card.rank-2::before { background: var(--silver); }
+.repo-card.rank-3::before { background: var(--bronze); }
+
+.repo-head { display: flex; align-items: flex-start; gap: 11px; }
+.rank {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  background: var(--soft);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.rank-1 .rank { background: var(--gold-soft); border-color: var(--gold-line); color: var(--gold); }
+.rank-2 .rank { background: var(--silver-soft); border-color: var(--line-strong); color: var(--silver); }
+.rank-3 .rank { background: var(--bronze-soft); border-color: var(--bronze); color: var(--bronze); }
+.avatar {
+  width: 38px;
+  height: 38px;
+  flex: none;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--soft);
+  object-fit: cover;
+}
+.repo-title { flex: 1; min-width: 0; }
+.repo-owner {
+  display: block;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.repo-name {
+  display: block;
+  overflow: hidden;
+  margin-top: 1px;
+  color: var(--ink);
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.repo-name:hover { color: var(--accent); }
+.repo-arrow {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  margin-top: 9px;
+  color: var(--line-strong);
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+.repo-card:hover .repo-arrow { color: var(--accent); transform: translate(2px, -2px); }
+
+.repo-desc {
+  display: -webkit-box;
+  min-height: 42px;
+  margin: 11px 0 0;
+  overflow: hidden;
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 1.62;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow-wrap: anywhere;
+}
+.repo-desc.empty { color: var(--muted); font-style: italic; opacity: 0.8; }
+.topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-height: 22px;
+  margin-top: 10px;
+}
+.topic {
+  max-width: 150px;
+  padding: 2px 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--soft);
+  color: var(--muted);
+  font-size: 10.5px;
+  line-height: 1.65;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.repo-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 11px;
+  margin-top: auto;
+  padding-top: 13px;
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+.foot-divider {
+  width: 1px;
+  height: 11px;
+  margin: 0 1px;
+  background: var(--line);
+}
+.repo-foot .lang { display: inline-flex; align-items: center; gap: 6px; color: var(--ink-2); font-weight: 500; }
+.lang-dot { width: 8px; height: 8px; flex: none; border-radius: 50%; background: var(--muted); }
+.metric { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.metric svg { width: 13px; height: 13px; flex: none; opacity: 0.7; }
+.foot-right { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; }
+.delta { font-weight: 700; white-space: nowrap; }
+.delta.up { color: var(--up); }
+.delta.down { color: var(--down); }
+.delta.flat { color: var(--muted); }
+.license {
+  padding: 1px 6px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-top: 18px;
+  padding: 64px 20px 72px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--card) 55%, transparent);
+  text-align: center;
+}
+.empty svg { width: 46px; height: 46px; color: var(--line-strong); }
+.empty h3 { margin: 14px 0 0; font-size: 17px; font-weight: 650; }
+.empty p { margin: 6px 0 18px; color: var(--muted); font-size: 13px; }
+.empty button {
+  padding: 8px 16px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.empty button:hover { opacity: 0.85; }
+
+.footer {
+  position: relative;
+  z-index: 1;
+  margin-top: 72px;
+  padding: 26px 0 46px;
+  border-top: 1px solid var(--line);
+}
+.footer-inner {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 28px;
+}
+.footer-brand {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+.footer-note {
+  max-width: 590px;
+  margin: 9px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+.footer-links { display: flex; flex: none; gap: 18px; font-size: 12px; color: var(--ink-2); }
+.footer-links a { text-decoration: none; border-bottom: 1px solid var(--line-strong); padding-bottom: 1px; }
+.footer-links a:hover { color: var(--accent); border-color: var(--accent); }
+
+.to-top {
+  position: fixed;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  z-index: 40;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--ink-2);
+  box-shadow: var(--shadow-soft);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition: opacity 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+.to-top.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+.to-top:hover { border-color: var(--line-strong); color: var(--accent); }
+.to-top svg { width: 16px; height: 16px; }
+
+.noscript {
+  margin: 24px auto;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--ink-2);
+  text-align: center;
+  font-size: 13px;
+}
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.repo-name:focus-visible { outline-offset: 2px; border-radius: 4px; }
+
+@media (min-width: 980px) {
+  .controls {
+    position: sticky;
+    top: 76px;
+    -webkit-backdrop-filter: saturate(1.4) blur(14px);
+    backdrop-filter: saturate(1.4) blur(14px);
+    background: color-mix(in srgb, var(--card) 92%, transparent);
+  }
+}
+
+@media (min-width: 1180px) {
+  .chips {
+    flex-wrap: wrap;
+    overflow: visible;
+    padding: 2px 1px;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+@media (max-width: 979px) {
+  .hero { grid-template-columns: 1fr; padding-top: 48px; }
+  .hero-art { display: none; }
+}
+
+@media (max-width: 720px) {
+  .wrap { width: calc(100% - 24px); }
+  .topbar-inner { height: 56px; }
+  .topbar-actions { gap: 9px; }
+  .live-dot { display: none; }
+  .jump-link { display: inline-flex; }
+  .brand-mark { width: 31px; height: 31px; border-radius: 9px; }
+  .hero { padding-top: 38px; padding-bottom: 26px; gap: 0; }
+  .hero h1 { margin-top: 15px; font-size: clamp(44px, 13vw, 64px); }
+  .hero h1 .cn { margin-top: 12px; font-size: clamp(23px, 6.8vw, 32px); }
+  .lede { margin-top: 16px; font-size: 14.5px; line-height: 1.7; }
+  .hero-meta { margin-top: 18px; font-size: 11.5px; gap: 7px 16px; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 4px; border-radius: 15px; }
+  .stat { padding: 15px 16px 13px; }
+  .stat strong { font-size: 30px; }
+  .stat-label { font-size: 11px; }
+  .board { padding-top: 34px; }
+  .board-head { align-items: flex-start; flex-direction: column; gap: 7px; margin-bottom: 14px; }
+  .board-note { white-space: normal; font-size: 11.5px; }
+  .controls { padding: 11px; border-radius: 14px; }
+  .search { height: 44px; padding: 0 10px 0 12px; }
+  .search kbd { display: none; }
+  .search.has-value .clear-btn { display: grid; }
+  .control-row { align-items: stretch; flex-direction: column; gap: 9px; margin-top: 10px; }
+  .chips { margin: 0 -2px; padding: 1px 2px; }
+  .sort { justify-content: space-between; }
+  .sort select { flex: 1; height: 35px; }
+  .grid { grid-template-columns: 1fr; gap: 11px; margin-top: 14px; }
+  .repo-card { padding: 15px 15px 13px; border-radius: 14px; }
+  .repo-card.rank-1::before, .repo-card.rank-2::before, .repo-card.rank-3::before { left: 15px; right: 15px; }
+  .repo-name { font-size: 15px; }
+  .footer { margin-top: 54px; padding-bottom: 36px; }
+  .footer-inner { flex-direction: column; gap: 16px; }
+  .to-top { width: 38px; height: 38px; }
+}
+
+@media (max-width: 380px) {
+  .hero h1 { font-size: 42px; }
+  .stat strong { font-size: 27px; }
+  .rank { width: 34px; height: 34px; }
+  .avatar { width: 34px; height: 34px; }
+  .repo-card { padding: 14px 13px 12px; }
+  .repo-foot { gap: 5px 8px; font-size: 11px; }
+  .license { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#list">跳到榜单</a>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#top" aria-label="GitHub Top 100 首页">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.8l2.75 7.45L22.2 12l-7.45 2.75L12 22.2l-2.75-7.45L1.8 12l7.45-2.75z"/></svg>
+      </span>
+      <span class="brand-text">
+        <strong>TOP 100</strong>
+        <span>GITHUB DAILY</span>
+      </span>
+    </a>
+    <div class="topbar-actions">
+      <span class="live-dot"><i aria-hidden="true"></i>每天自动更新</span>
+      <a class="jump-link" href="#board">看榜单 <span aria-hidden="true">↓</span></a>
+      <button id="themeToggle" class="icon-btn" type="button" aria-label="切换深色模式" title="切换主题">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.6 8.6 0 019.8 3.5a8.6 8.6 0 1010.7 10.7z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero wrap">
+    <div class="hero-copy">
+      <p class="eyebrow">Open Source Leaderboard</p>
+      <h1>GitHub <em>Top 100</em><span class="cn">热度项目看板</span></h1>
+      <p class="lede">按总 Star 排序，每天自动采集一次。从基础设施到学习资源，一眼看清全球开发者长期关注的开源项目。</p>
+      <div class="hero-meta">
+        <span class="meta-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/></svg>
+          <span id="updatedAt">数据加载中</span>
+        </span>
+        <span class="meta-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 10-2.3 6.3"/><path d="M20 5v6h-6"/></svg>
+          每天 08:00（北京时间）
+        </span>
+      </div>
+    </div>
+
+    <div class="hero-art" aria-hidden="true">
+      <span class="art-ring ring-1"></span>
+      <span class="art-ring ring-2"></span>
+      <div class="art-card">
+        <div class="art-head"><span>DAILY RANKING</span><span class="art-live"><i></i>LIVE</span></div>
+        <div class="art-number">100</div>
+        <div class="art-sub">TOP REPOSITORIES</div>
+        <div class="art-bars">
+          <i style="--h:100%;--o:.95"></i><i style="--h:82%;--o:.6"></i><i style="--h:68%;--o:.45"></i><i style="--h:60%;--o:.35"></i><i style="--h:52%;--o:.3"></i><i style="--h:46%;--o:.26"></i><i style="--h:40%;--o:.22"></i><i style="--h:35%;--o:.2"></i><i style="--h:30%;--o:.18"></i><i style="--h:25%;--o:.16"></i><i style="--h:21%;--o:.14"></i><i style="--h:18%;--o:.12"></i>
+        </div>
+      </div>
+      <span class="art-tag tag-a">BY TOTAL STARS</span>
+      <span class="art-tag tag-b">UPDATED DAILY</span>
+    </div>
+  </section>
+
+  <section class="stats wrap" aria-label="榜单概览">
+    <div class="stat">
+      <span class="stat-label">收录项目</span>
+      <strong id="statCount">—</strong>
+      <small>按总 Star 排名</small>
+    </div>
+    <div class="stat">
+      <span class="stat-label">Star 总量</span>
+      <strong id="statStars">—</strong>
+      <small id="statStarsNote">TOP 100 合计</small>
+    </div>
+    <div class="stat">
+      <span class="stat-label">较上次上涨</span>
+      <strong id="statUp">—</strong>
+      <small id="statUpNote">等待历史数据</small>
+    </div>
+    <div class="stat">
+      <span class="stat-label">覆盖语言</span>
+      <strong id="statLangs">—</strong>
+      <small>按主要语言统计</small>
+    </div>
+  </section>
+
+  <section class="board wrap" id="board">
+    <div class="board-head">
+      <div>
+        <p class="eyebrow">Leaderboard</p>
+        <h2>总 Star 排行榜</h2>
+      </div>
+      <p class="board-note" id="resultSummary" aria-live="polite">正在加载榜单…</p>
+    </div>
+
+    <div class="controls" role="search">
+      <label class="search" id="searchBox">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+        <input id="search" type="search" placeholder="搜索项目、作者、描述或标签…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="搜索项目">
+        <kbd aria-hidden="true">/</kbd>
+        <button id="clearSearch" class="clear-btn" type="button" aria-label="清空搜索" title="清空搜索">×</button>
+      </label>
+      <div class="control-row">
+        <div class="chips" id="langChips" role="group" aria-label="按语言筛选"></div>
+        <label class="sort">
+          <span>排序</span>
+          <select id="sortSelect" aria-label="排序方式">
+            <option value="rank">总 Star 排名</option>
+            <option value="delta">较上次新增</option>
+            <option value="forks">Fork 数</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <div class="grid" id="list" role="list"></div>
+
+    <div class="empty" id="empty" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5M8 10.5h5"/></svg>
+      <h3>没有匹配的项目</h3>
+      <p>换个关键词，或者清除当前筛选条件。</p>
+      <button id="resetFilters" type="button">清除筛选</button>
+    </div>
+
+    <noscript>
+      <div class="noscript">这个看板需要启用 JavaScript 才能搜索和筛选。数据文件位于 <code>docs/data.json</code>。</div>
+    </noscript>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">TOP 100 / GITHUB</p>
+      <p class="footer-note">数据来自 GitHub REST API，每天 08:00（北京时间）由 GitHub Actions 自动采集并发布。榜单按总 Star 排序，不等同于 GitHub 官方 Trending，仅供参考。</p>
+    </div>
+    <div class="footer-links">
+      <a href="https://github.com/search?q=stars%3A%3E1000&amp;type=repositories&amp;s=stars&amp;o=desc" target="_blank" rel="noopener noreferrer">数据源</a>
+      <a href="#top">回到顶部</a>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" class="to-top" type="button" aria-label="回到顶部" title="回到顶部">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</button>
+
+<script>
+(function () {
+  "use strict";
+
+  var DATA = {"generated_at":"2026-12-29T07:22:38Z","generated_date_cn":"2026-12-29","delta_base":null,"query":"stars:>1000","total_count":67720,"count":100,"items":[{"rank":1,"id":132750724,"name":"build-your-own-x","full_name":"codecrafters-io/build-your-own-x","owner":"codecrafters-io","url":"https://github.com/codecrafters-io/build-your-own-x","avatar":"https://avatars.githubusercontent.com/u/58904235?v=4","description":"Master programming by recreating your favorite technologies from scratch.","language":"Markdown","stars":571887,"forks":53275,"issues":681,"topics":["awesome-list","free","programming","tutorial-code","tutorial-exercises"],"license":"","archived":false,"created_at":"2018-05-09T12:03:18Z","updated_at":"2026-12-29T07:18:39Z","pushed_at":"2026-12-22T06:37:35Z","delta":null},{"rank":2,"id":21737465,"name":"awesome","full_name":"sindresorhus/awesome","owner":"sindresorhus","url":"https://github.com/sindresorhus/awesome","avatar":"https://avatars.githubusercontent.com/u/170270?v=4","description":"😎 Awesome lists about all kinds of interesting topics [NOTE: Pull requests are temporarily disabled until I have a chance to catch up with the existing ones]","language":"","stars":560361,"forks":39390,"issues":101,"topics":["awesome","awesome-list","lists","resources","unicorns"],"license":"CC0-1.0","archived":false,"created_at":"2014-07-11T13:42:37Z","updated_at":"2026-12-29T07:19:50Z","pushed_at":"2026-09-02T02:10:47Z","delta":null},{"rank":3,"id":1209966933,"name":"rea","full_name":"morluto/rea","owner":"morluto","url":"https://github.com/morluto/rea","avatar":"https://avatars.githubusercontent.com/u/76467478?v=4","description":"Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries.   Discord:                  https://discord.gg/reatools","language":"TypeScript","stars":514593,"forks":121887,"issues":1096,"topics":["agent-skills","ai","android","blood","claude-code"],"license":"MIT","archived":false,"created_at":"2026-04-14T00:51:32Z","updated_at":"2026-12-29T07:22:31Z","pushed_at":"2026-12-29T07:19:28Z","delta":null},{"rank":4,"id":54346799,"name":"public-apis","full_name":"public-apis/public-apis","owner":"public-apis","url":"https://github.com/public-apis/public-apis","avatar":"https://avatars.githubusercontent.com/u/51121562?v=4","description":"A collective list of free APIs","language":"Python","stars":506949,"forks":57952,"issues":4052,"topics":["api","apis","dataset","development","free"],"license":"MIT","archived":false,"created_at":"2016-03-20T23:49:42Z","updated_at":"2026-12-29T07:18:41Z","pushed_at":"2026-12-27T07:32:06Z","delta":null},{"rank":5,"id":28457823,"name":"freeCodeCamp","full_name":"freeCodeCamp/freeCodeCamp","owner":"freeCodeCamp","url":"https://github.com/freeCodeCamp/freeCodeCamp","avatar":"https://avatars.githubusercontent.com/u/9892522?v=4","description":"freeCodeCamp.org's open-source codebase and curriculum. Learn math, programming, and computer science for free.","language":"TypeScript","stars":460688,"forks":46902,"issues":187,"topics":["careers","certification","community","curriculum","d3"],"license":"BSD-3-Clause","archived":false,"created_at":"2014-12-24T17:49:19Z","updated_at":"2026-12-29T07:12:37Z","pushed_at":"2026-12-29T07:12:23Z","delta":null},{"rank":6,"id":13491895,"name":"free-programming-books","full_name":"EbookFoundation/free-programming-books","owner":"EbookFoundation","url":"https://github.com/EbookFoundation/free-programming-books","avatar":"https://avatars.githubusercontent.com/u/14127308?v=4","description":":books: Freely available programming books","language":"Python","stars":404547,"forks":67462,"issues":261,"topics":["books","education","hacktoberfest","list","resource"],"license":"CC-BY-4.0","archived":false,"created_at":"2013-10-11T06:50:37Z","updated_at":"2026-12-29T07:19:04Z","pushed_at":"2026-12-27T15:25:44Z","delta":null},{"rank":7,"id":1103012935,"name":"openclaw","full_name":"openclaw/openclaw","owner":"openclaw","url":"https://github.com/openclaw/openclaw","avatar":"https://avatars.githubusercontent.com/u/252820863?v=4","description":"The AI that really does things. Any OS. Any Platform. The lobster way. 🦞","language":"TypeScript","stars":397006,"forks":83301,"issues":10271,"topics":["ai","assistant","crustacean","molty","openclaw"],"license":"MIT","archived":false,"created_at":"2025-11-24T10:16:47Z","updated_at":"2026-12-29T07:10:43Z","pushed_at":"2026-12-29T07:22:13Z","delta":null},{"rank":8,"id":83222441,"name":"system-design-primer","full_name":"donnemartin/system-design-primer","owner":"donnemartin","url":"https://github.com/donnemartin/system-design-primer","avatar":"https://avatars.githubusercontent.com/u/5458997?v=4","description":"Learn how to design large-scale systems. Prep for the system design interview.  Includes Anki flashcards.","language":"Python","stars":381980,"forks":59666,"issues":670,"topics":["design","design-patterns","design-system","development","interview"],"license":"","archived":false,"created_at":"2017-02-26T16:15:28Z","updated_at":"2026-12-29T07:12:14Z","pushed_at":"2026-09-15T01:10:09Z","delta":null},{"rank":9,"id":85077558,"name":"developer-roadmap","full_name":"nilbuild/developer-roadmap","owner":"nilbuild","url":"https://github.com/nilbuild/developer-roadmap","avatar":"https://avatars.githubusercontent.com/u/4921183?v=4","description":"Interactive roadmaps, guides and other educational content to help developers grow in their careers.","language":"TypeScript","stars":374746,"forks":45570,"issues":30,"topics":["angular-roadmap","backend-roadmap","blockchain-roadmap","computer-science","dba-roadmap"],"license":"","archived":false,"created_at":"2017-03-15T13:45:52Z","updated_at":"2026-12-29T07:08:44Z","pushed_at":"2026-12-28T15:37:26Z","delta":null},{"rank":10,"id":60493101,"name":"coding-interview-university","full_name":"jwasham/coding-interview-university","owner":"jwasham","url":"https://github.com/jwasham/coding-interview-university","avatar":"https://avatars.githubusercontent.com/u/3771963?v=4","description":"A complete computer science study plan to become a software engineer.","language":"","stars":366243,"forks":85222,"issues":45,"topics":["algorithm","algorithms","coding-interview","coding-interviews","computer-science"],"license":"CC-BY-SA-4.0","archived":false,"created_at":"2016-06-06T02:34:12Z","updated_at":"2026-12-29T07:11:33Z","pushed_at":"2026-11-07T16:03:02Z","delta":null},{"rank":11,"id":1148788086,"name":"skills","full_name":"mattpocock/skills","owner":"mattpocock","url":"https://github.com/mattpocock/skills","avatar":"https://avatars.githubusercontent.com/u/28293365?v=4","description":"Skills for Real Engineers. Straight from my .agents directory.","language":"Shell","stars":359784,"forks":30458,"issues":227,"topics":[],"license":"MIT","archived":false,"created_at":"2026-02-03T11:15:53Z","updated_at":"2026-12-29T07:22:25Z","pushed_at":"2026-12-28T16:13:44Z","delta":null},{"rank":12,"id":36633370,"name":"awesome-selfhosted","full_name":"awesome-selfhosted/awesome-selfhosted","owner":"awesome-selfhosted","url":"https://github.com/awesome-selfhosted/awesome-selfhosted","avatar":"https://avatars.githubusercontent.com/u/24270415?v=4","description":"A list of Free Software network services and web applications which can be hosted on your own servers","language":"","stars":351047,"forks":16304,"issues":0,"topics":["awesome","awesome-list","cloud","free-software","hosting"],"license":"","archived":false,"created_at":"2015-06-01T02:33:17Z","updated_at":"2026-12-29T07:18:33Z","pushed_at":"2026-12-28T19:39:39Z","delta":null},{"rank":13,"id":1073224795,"name":"superpowers","full_name":"obra/superpowers","owner":"obra","url":"https://github.com/obra/superpowers","avatar":"https://avatars.githubusercontent.com/u/45416?v=4","description":"An agentic skills framework & software development methodology that works.","language":"Shell","stars":345225,"forks":30593,"issues":252,"topics":["ai","brainstorming","coding","obra","sdlc"],"license":"MIT","archived":false,"created_at":"2025-10-09T19:45:18Z","updated_at":"2026-12-29T07:19:57Z","pushed_at":"2026-12-25T21:18:50Z","delta":null},{"rank":14,"id":21289110,"name":"awesome-python","full_name":"vinta/awesome-python","owner":"vinta","url":"https://github.com/vinta/awesome-python","avatar":"https://avatars.githubusercontent.com/u/652070?v=4","description":"The definitive list that answers \"I want to do X in Python, which tool should I use?\"","language":"Python","stars":343240,"forks":29292,"issues":27,"topics":["awesome","awesome-list","python","python-frameworks","python-libraries"],"license":"","archived":false,"created_at":"2014-06-27T21:00:06Z","updated_at":"2026-12-29T07:17:43Z","pushed_at":"2026-12-29T07:17:54Z","delta":null},{"rank":15,"id":1136590548,"name":"ECC","full_name":"affaan-m/ECC","owner":"affaan-m","url":"https://github.com/affaan-m/ECC","avatar":"https://avatars.githubusercontent.com/u/124439313?v=4","description":"The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.","language":"JavaScript","stars":331266,"forks":48207,"issues":309,"topics":["ai-agents","anthropic","claude","claude-code","developer-tools"],"license":"MIT","archived":false,"created_at":"2026-01-18T00:51:51Z","updated_at":"2026-12-29T07:19:15Z","pushed_at":"2026-12-29T00:17:44Z","delta":null},{"rank":16,"id":1333065091,"name":"deepseek-harness","full_name":"deepseek-ai/deepseek-harness","owner":"deepseek-ai","url":"https://github.com/deepseek-ai/deepseek-harness","avatar":"https://avatars.githubusercontent.com/u/148330874?v=4","description":"DeepSeek Harness: Everything is a Plugin.","language":"TypeScript","stars":301910,"forks":38059,"issues":0,"topics":["ai-agents","cordis","dsh","dsh-plugin"],"license":"MIT","archived":false,"created_at":"2026-08-13T11:56:32Z","updated_at":"2026-12-29T07:19:29Z","pushed_at":"2026-12-26T16:13:33Z","delta":null},{"rank":17,"id":88011908,"name":"project-based-learning","full_name":"practical-tutorials/project-based-learning","owner":"practical-tutorials","url":"https://github.com/practical-tutorials/project-based-learning","avatar":"https://avatars.githubusercontent.com/u/89421154?v=4","description":"Curated list of project-based tutorials","language":"Python","stars":292569,"forks":36999,"issues":235,"topics":["beginner-project","cpp","golang","javascript","project"],"license":"MIT","archived":false,"created_at":"2017-04-12T05:07:46Z","updated_at":"2026-12-29T06:49:08Z","pushed_at":"2026-12-28T06:39:08Z","delta":null},{"rank":18,"id":177736533,"name":"996.ICU","full_name":"996icu/996.ICU","owner":"996icu","url":"https://github.com/996icu/996.ICU","avatar":"https://avatars.githubusercontent.com/u/48942249?v=4","description":"Repo for counting stars and contributing. Press F to pay respect to glorious developers.","language":"","stars":277176,"forks":20547,"issues":16687,"topics":[],"license":"","archived":false,"created_at":"2019-03-26T07:31:14Z","updated_at":"2026-12-29T06:11:42Z","pushed_at":"2025-08-22T06:01:29Z","delta":null},{"rank":19,"id":1024554267,"name":"hermes-agent","full_name":"NousResearch/hermes-agent","owner":"NousResearch","url":"https://github.com/NousResearch/hermes-agent","avatar":"https://avatars.githubusercontent.com/u/134168893?v=4","description":"The agent that grows with you","language":"Python","stars":277068,"forks":63734,"issues":58454,"topics":["ai","ai-agent","ai-agents","anthropic","chatgpt"],"license":"","archived":false,"created_at":"2025-07-22T22:22:28Z","updated_at":"2026-12-29T07:21:25Z","pushed_at":"2026-12-29T07:22:32Z","delta":null},{"rank":20,"id":138393139,"name":"the-book-of-secret-knowledge","full_name":"trimstray/the-book-of-secret-knowledge","owner":"trimstray","url":"https://github.com/trimstray/the-book-of-secret-knowledge","avatar":"https://avatars.githubusercontent.com/u/31127917?v=4","description":"A collection of inspiring lists, manuals, cheatsheets, blogs, hacks, one-liners, cli/web tools and more.","language":"","stars":269814,"forks":15238,"issues":196,"topics":["awesome","awesome-list","bsd","cheatsheets","devops"],"license":"MIT","archived":false,"created_at":"2018-06-23T10:43:14Z","updated_at":"2026-12-29T07:17:45Z","pushed_at":"2024-11-19T14:00:38Z","delta":null},{"rank":21,"id":2325298,"name":"linux","full_name":"torvalds/linux","owner":"torvalds","url":"https://github.com/torvalds/linux","avatar":"https://avatars.githubusercontent.com/u/1024025?v=4","description":"Linux kernel source tree","language":"C","stars":258272,"forks":66931,"issues":3,"topics":[],"license":"","archived":false,"created_at":"2011-09-04T22:48:12Z","updated_at":"2026-12-29T07:21:37Z","pushed_at":"2026-12-28T19:28:32Z","delta":null},{"rank":22,"id":10270250,"name":"react","full_name":"react/react","owner":"react","url":"https://github.com/react/react","avatar":"https://avatars.githubusercontent.com/u/102812?v=4","description":"The library for web and native user interfaces.","language":"JavaScript","stars":251685,"forks":51936,"issues":1812,"topics":["declarative","frontend","javascript","library","react"],"license":"MIT","archived":false,"created_at":"2013-05-24T16:15:54Z","updated_at":"2026-12-29T06:41:23Z","pushed_at":"2026-12-28T18:18:12Z","delta":null},{"rank":23,"id":1142983825,"name":"andrej-karpathy-skills","full_name":"multica-ai/andrej-karpathy-skills","owner":"multica-ai","url":"https://github.com/multica-ai/andrej-karpathy-skills","avatar":"https://avatars.githubusercontent.com/u/254743058?v=4","description":"A single CLAUDE.md file to improve Claude Code behavior, derived from Andrej Karpathy's observations on LLM coding pitfalls.","language":"","stars":243747,"forks":24255,"issues":143,"topics":[],"license":"","archived":false,"created_at":"2026-01-27T03:53:13Z","updated_at":"2026-12-29T07:19:20Z","pushed_at":"2026-04-20T10:05:04Z","delta":null},{"rank":24,"id":975734319,"name":"opencode","full_name":"anomalyco/opencode","owner":"anomalyco","url":"https://github.com/anomalyco/opencode","avatar":"https://avatars.githubusercontent.com/u/66570915?v=4","description":"The open source coding agent.","language":"Rust","stars":237361,"forks":32907,"issues":3758,"topics":[],"license":"MIT","archived":false,"created_at":"2025-04-30T20:08:00Z","updated_at":"2026-12-29T07:21:24Z","pushed_at":"2026-12-29T06:59:25Z","delta":null},{"rank":25,"id":63476337,"name":"Python","full_name":"TheAlgorithms/Python","owner":"TheAlgorithms","url":"https://github.com/TheAlgorithms/Python","avatar":"https://avatars.githubusercontent.com/u/20487725?v=4","description":"All Algorithms implemented in Python","language":"Python","stars":227047,"forks":51423,"issues":270,"topics":["algorithm","algorithm-competitions","algorithms-implemented","algos","community-driven"],"license":"MIT","archived":false,"created_at":"2016-07-16T09:44:01Z","updated_at":"2026-12-29T06:19:58Z","pushed_at":"2026-12-22T04:56:11Z","delta":null},{"rank":26,"id":787076358,"name":"firecrawl","full_name":"firecrawl/firecrawl","owner":"firecrawl","url":"https://github.com/firecrawl/firecrawl","avatar":"https://avatars.githubusercontent.com/u/135057108?v=4","description":"Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.","language":"TypeScript","stars":225151,"forks":11749,"issues":1230,"topics":["ai","ai-agents","ai-crawler","ai-scraping","ai-search"],"license":"AGPL-3.0","archived":false,"created_at":"2024-04-15T21:02:29Z","updated_at":"2026-12-29T07:20:15Z","pushed_at":"2026-12-29T06:50:47Z","delta":null},{"rank":27,"id":1266797999,"name":"ponytail","full_name":"DietrichGebert/ponytail","owner":"DietrichGebert","url":"https://github.com/DietrichGebert/ponytail","avatar":"https://avatars.githubusercontent.com/u/137048761?v=4","description":"Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.","language":"JavaScript","stars":221402,"forks":13177,"issues":491,"topics":["agent-skills","ai-agents","claude","claude-code","claude-code-plugin"],"license":"MIT","archived":false,"created_at":"2026-06-12T00:52:37Z","updated_at":"2026-12-29T07:22:11Z","pushed_at":"2026-12-14T17:44:57Z","delta":null},{"rank":28,"id":1183888342,"name":"orca","full_name":"stablyai/orca","owner":"stablyai","url":"https://github.com/stablyai/orca","avatar":"https://avatars.githubusercontent.com/u/127256420?v=4","description":"Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.","language":"TypeScript","stars":221134,"forks":14410,"issues":15154,"topics":["ade","agent-ide","ai-agents","automation","bot"],"license":"MIT","archived":false,"created_at":"2026-03-17T03:28:57Z","updated_at":"2026-12-29T07:22:09Z","pushed_at":"2026-12-29T07:22:34Z","delta":null},{"rank":29,"id":307260205,"name":"yt-dlp","full_name":"yt-dlp/yt-dlp","owner":"yt-dlp","url":"https://github.com/yt-dlp/yt-dlp","avatar":"https://avatars.githubusercontent.com/u/79589310?v=4","description":"A feature-rich command-line audio/video downloader","language":"Python","stars":219239,"forks":19463,"issues":2762,"topics":["cli","downloader","python","sponsorblock","youtube-dl"],"license":"Unlicense","archived":false,"created_at":"2020-10-26T04:22:55Z","updated_at":"2026-12-29T07:22:01Z","pushed_at":"2026-12-26T23:39:35Z","delta":null},{"rank":30,"id":193215554,"name":"n8n","full_name":"n8n-io/n8n","owner":"n8n-io","url":"https://github.com/n8n-io/n8n","avatar":"https://avatars.githubusercontent.com/u/45487711?v=4","description":"Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.","language":"TypeScript","stars":215899,"forks":62038,"issues":1244,"topics":["ai","apis","automation","cli","data-flow"],"license":"","archived":false,"created_at":"2019-06-22T09:24:21Z","updated_at":"2026-12-29T07:09:45Z","pushed_at":"2026-12-29T06:13:03Z","delta":null},{"rank":31,"id":19415064,"name":"computer-science","full_name":"ossu/computer-science","owner":"ossu","url":"https://github.com/ossu/computer-science","avatar":"https://avatars.githubusercontent.com/u/14957346?v=4","description":"🎓 Path to a free self-taught education in Computer Science!","language":"HTML","stars":214106,"forks":26603,"issues":45,"topics":["awesome-list","computer-science","courses","curriculum"],"license":"MIT","archived":false,"created_at":"2014-05-04T00:18:39Z","updated_at":"2026-12-29T06:10:05Z","pushed_at":"2026-12-09T03:50:07Z","delta":null},{"rank":32,"id":1061953414,"name":"skills","full_name":"anthropics/skills","owner":"anthropics","url":"https://github.com/anthropics/skills","avatar":"https://avatars.githubusercontent.com/u/76263028?v=4","description":"Public repository for Agent Skills","language":"Python","stars":213278,"forks":24867,"issues":1694,"topics":["agent-skills"],"license":"","archived":false,"created_at":"2025-09-22T15:53:31Z","updated_at":"2026-12-29T07:22:22Z","pushed_at":"2026-12-22T19:50:01Z","delta":null},{"rank":33,"id":808144141,"name":"FreeDomain","full_name":"DigitalPlatDev/FreeDomain","owner":"DigitalPlatDev","url":"https://github.com/DigitalPlatDev/FreeDomain","avatar":"https://avatars.githubusercontent.com/u/126394654?v=4","description":"Free domain registration and practical DNS learning resources for everyone.","language":"Markdown","stars":212785,"forks":4764,"issues":47,"topics":["digitalplat","dns","dns-tutorial","documentation","domain"],"license":"AGPL-3.0","archived":false,"created_at":"2024-05-30T13:23:00Z","updated_at":"2026-12-29T07:10:52Z","pushed_at":"2026-08-12T10:36:46Z","delta":null},{"rank":34,"id":11730342,"name":"vue","full_name":"vuejs/vue","owner":"vuejs","url":"https://github.com/vuejs/vue","avatar":"https://avatars.githubusercontent.com/u/6128107?v=4","description":"This is the repo for Vue 2. For Vue 3, go to https://github.com/vuejs/core","language":"TypeScript","stars":210477,"forks":33512,"issues":639,"topics":["framework","frontend","javascript","vue"],"license":"MIT","archived":false,"created_at":"2013-07-29T03:24:51Z","updated_at":"2026-12-29T07:04:48Z","pushed_at":"2024-10-10T07:24:15Z","delta":null},{"rank":35,"id":888092115,"name":"markitdown","full_name":"microsoft/markitdown","owner":"microsoft","url":"https://github.com/microsoft/markitdown","avatar":"https://avatars.githubusercontent.com/u/6154722?v=4","description":"Python tool for converting files and office documents to Markdown.","language":"Python","stars":205187,"forks":15827,"issues":1045,"topics":["autogen","autogen-extension","langchain","markdown","microsoft-office"],"license":"MIT","archived":false,"created_at":"2024-11-13T19:56:40Z","updated_at":"2026-12-29T07:17:46Z","pushed_at":"2026-12-14T08:12:46Z","delta":null},{"rank":36,"id":233472199,"name":"Microsoft-Activation-Scripts","full_name":"massgravel/Microsoft-Activation-Scripts","owner":"massgravel","url":"https://github.com/massgravel/Microsoft-Activation-Scripts","avatar":"https://avatars.githubusercontent.com/u/59795046?v=4","description":"Open-source Windows and Office activator featuring HWID, Ohook, TSforge, and Online KMS activation methods, along with advanced troubleshooting.","language":"Batchfile","stars":204911,"forks":19146,"issues":3,"topics":["activator","hwid","kms","kms38","massgrave"],"license":"GPL-3.0","archived":false,"created_at":"2020-01-12T23:03:34Z","updated_at":"2026-12-29T07:18:16Z","pushed_at":"2026-11-11T14:30:12Z","delta":null},{"rank":37,"id":21540759,"name":"awesome-go","full_name":"avelino/awesome-go","owner":"avelino","url":"https://github.com/avelino/awesome-go","avatar":"https://avatars.githubusercontent.com/u/31996?v=4","description":"A curated list of awesome Go frameworks, libraries and software","language":"Go","stars":202582,"forks":13925,"issues":99,"topics":["awesome","awesome-list","go","golang","golang-library"],"license":"MIT","archived":false,"created_at":"2014-07-06T13:42:15Z","updated_at":"2026-12-29T07:05:23Z","pushed_at":"2026-12-28T23:19:33Z","delta":null},{"rank":38,"id":45717250,"name":"tensorflow","full_name":"tensorflow/tensorflow","owner":"tensorflow","url":"https://github.com/tensorflow/tensorflow","avatar":"https://avatars.githubusercontent.com/u/15658638?v=4","description":"An Open Source Machine Learning Framework for Everyone","language":"C++","stars":200434,"forks":76826,"issues":3705,"topics":["deep-learning","deep-neural-networks","distributed","machine-learning","ml"],"license":"Apache-2.0","archived":false,"created_at":"2015-11-07T01:19:20Z","updated_at":"2026-12-29T06:49:16Z","pushed_at":"2026-12-29T06:37:13Z","delta":null},{"rank":39,"id":58028038,"name":"HelloGitHub","full_name":"521xueweihan/HelloGitHub","owner":"521xueweihan","url":"https://github.com/521xueweihan/HelloGitHub","avatar":"https://avatars.githubusercontent.com/u/8255800?v=4","description":":octocat: 分享 GitHub 上有趣、入门级的开源项目。Share interesting, entry-level open source projects on GitHub.","language":"Python","stars":199192,"forks":13633,"issues":2400,"topics":["awesome","github","hellogithub","python"],"license":"","archived":false,"created_at":"2016-05-04T06:24:11Z","updated_at":"2026-12-29T07:22:17Z","pushed_at":"2026-12-28T00:13:20Z","delta":null},{"rank":40,"id":126577260,"name":"javascript-algorithms","full_name":"trekhleb/javascript-algorithms","owner":"trekhleb","url":"https://github.com/trekhleb/javascript-algorithms","avatar":"https://avatars.githubusercontent.com/u/3000285?v=4","description":"📝 Algorithms and data structures implemented in JavaScript with explanations and links to further readings","language":"JavaScript","stars":196800,"forks":30935,"issues":461,"topics":["algorithm","algorithms","computer-science","data-structures","interview"],"license":"MIT","archived":false,"created_at":"2018-03-24T07:47:04Z","updated_at":"2026-12-29T07:19:04Z","pushed_at":"2026-07-26T02:43:08Z","delta":null},{"rank":41,"id":41881900,"name":"vscode","full_name":"microsoft/vscode","owner":"microsoft","url":"https://github.com/microsoft/vscode","avatar":"https://avatars.githubusercontent.com/u/6154722?v=4","description":"Visual Studio Code","language":"TypeScript","stars":194847,"forks":43548,"issues":20752,"topics":["editor","electron","microsoft","typescript","visual-studio-code"],"license":"MIT","archived":false,"created_at":"2015-09-03T20:23:38Z","updated_at":"2026-12-29T07:01:42Z","pushed_at":"2026-12-29T04:29:37Z","delta":null},{"rank":42,"id":1197021090,"name":"claw-code","full_name":"ultraworkers/claw-code","owner":"ultraworkers","url":"https://github.com/ultraworkers/claw-code","avatar":"https://avatars.githubusercontent.com/u/272961631?v=4","description":"An agent-managed museum exhibit, built in Rust with Gajae-Code / LazyCodex — developed and maintained with no human intervention.","language":"Rust","stars":194008,"forks":106333,"issues":4,"topics":[],"license":"MIT","archived":false,"created_at":"2026-03-31T08:58:08Z","updated_at":"2026-12-29T07:12:30Z","pushed_at":"2026-12-28T05:14:51Z","delta":null},{"rank":43,"id":291137,"name":"ohmyzsh","full_name":"ohmyzsh/ohmyzsh","owner":"ohmyzsh","url":"https://github.com/ohmyzsh/ohmyzsh","avatar":"https://avatars.githubusercontent.com/u/22552083?v=4","description":"🙃 A delightful, community-driven framework for managing your zsh configuration. Built by 2,600+ contributors, with hundreds of plugins (git, rails, laravel, node, python, docker, kubectl, aws, and more), themes to spice up your terminal, and automatic updates to keep your command line feeling like home.","language":"Shell","stars":191794,"forks":26470,"issues":105,"topics":["cli","cli-app","oh-my-zsh","oh-my-zsh-plugin","oh-my-zsh-theme"],"license":"MIT","archived":false,"created_at":"2009-08-28T18:15:37Z","updated_at":"2026-12-29T06:24:51Z","pushed_at":"2026-12-28T22:59:02Z","delta":null},{"rank":44,"id":658928958,"name":"ollama","full_name":"ollama/ollama","owner":"ollama","url":"https://github.com/ollama/ollama","avatar":"https://avatars.githubusercontent.com/u/151674099?v=4","description":"Get up and running with Inkling, Kimi, GLM, MiniMax, DeepSeek, gpt-oss, Qwen, Gemma and other models.","language":"Go","stars":191781,"forks":19980,"issues":5428,"topics":["deepseek","gemma","glm","go","golang"],"license":"MIT","archived":false,"created_at":"2023-06-26T19:39:32Z","updated_at":"2026-12-29T07:19:32Z","pushed_at":"2026-12-29T07:21:47Z","delta":null},{"rank":45,"id":614765452,"name":"AutoGPT","full_name":"Significant-Gravitas/AutoGPT","owner":"Significant-Gravitas","url":"https://github.com/Significant-Gravitas/AutoGPT","avatar":"https://avatars.githubusercontent.com/u/130738209?v=4","description":"AutoGPT gives you a team of AI experts for research, content, sales, and operations. Use the managed platform or self-host with your own infrastructure and model access.","language":"Python","stars":188808,"forks":45750,"issues":759,"topics":["agentic-ai","agentic-workflow","agents","ai","ai-agent-builder"],"license":"","archived":false,"created_at":"2023-03-16T09:21:07Z","updated_at":"2026-12-29T07:03:48Z","pushed_at":"2026-12-29T06:57:57Z","delta":null},{"rank":46,"id":123458551,"name":"Python-100-Days","full_name":"jackfrued/Python-100-Days","owner":"jackfrued","url":"https://github.com/jackfrued/Python-100-Days","avatar":"https://avatars.githubusercontent.com/u/7474657?v=4","description":"Python - 100天从新手到大师","language":"Jupyter Notebook","stars":188242,"forks":55526,"issues":727,"topics":[],"license":"","archived":false,"created_at":"2018-03-01T16:05:52Z","updated_at":"2026-12-29T07:15:21Z","pushed_at":"2026-07-29T15:18:29Z","delta":null},{"rank":47,"id":121395510,"name":"CS-Notes","full_name":"CyC2018/CS-Notes","owner":"CyC2018","url":"https://github.com/CyC2018/CS-Notes","avatar":"https://avatars.githubusercontent.com/u/36260787?v=4","description":":books: 技术面试必备基础知识、Leetcode、计算机操作系统、计算机网络、系统设计","language":"JavaScript","stars":186745,"forks":50467,"issues":184,"topics":["algorithm","computer-science","cpp","interview","java"],"license":"","archived":false,"created_at":"2018-02-13T14:56:24Z","updated_at":"2026-12-29T07:05:39Z","pushed_at":"2026-11-27T19:44:25Z","delta":null},{"rank":48,"id":14440270,"name":"You-Dont-Know-JS","full_name":"getify/You-Dont-Know-JS","owner":"getify","url":"https://github.com/getify/You-Dont-Know-JS","avatar":"https://avatars.githubusercontent.com/u/150330?v=4","description":"A book series (2 published editions) on the JS language.","language":"","stars":184841,"forks":33241,"issues":2,"topics":["async","book","book-series","closures","education"],"license":"","archived":false,"created_at":"2013-11-16T02:37:24Z","updated_at":"2026-12-29T00:53:22Z","pushed_at":"2026-10-31T16:14:40Z","delta":null},{"rank":49,"id":31792824,"name":"flutter","full_name":"flutter/flutter","owner":"flutter","url":"https://github.com/flutter/flutter","avatar":"https://avatars.githubusercontent.com/u/14101776?v=4","description":"Flutter makes it easy and fast to build beautiful apps for mobile and beyond","language":"Dart","stars":181907,"forks":31542,"issues":13893,"topics":["android","app-framework","cross-platform","dart","dart-platform"],"license":"BSD-3-Clause","archived":false,"created_at":"2015-03-06T22:54:58Z","updated_at":"2026-12-29T07:18:00Z","pushed_at":"2026-12-28T23:52:37Z","delta":null},{"rank":50,"id":574523116,"name":"prompts.chat","full_name":"f/prompts.chat","owner":"f","url":"https://github.com/f/prompts.chat","avatar":"https://avatars.githubusercontent.com/u/196477?v=4","description":"f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy.","language":"MDX","stars":181754,"forks":22973,"issues":125,"topics":["ai","artificial-intelligence","awesome-list","chatgpt","chatgpt-prompts"],"license":"","archived":false,"created_at":"2022-12-05T13:54:13Z","updated_at":"2026-12-29T07:11:02Z","pushed_at":"2026-12-29T07:07:32Z","delta":null},{"rank":51,"id":1075372545,"name":"agency-agents","full_name":"msitarzewski/agency-agents","owner":"msitarzewski","url":"https://github.com/msitarzewski/agency-agents","avatar":"https://avatars.githubusercontent.com/u/1972242?v=4","description":"A complete AI agency at your fingertips - From frontend wizards to Reddit community ninjas, from whimsy injectors to reality checkers. Each agent is a specialized expert with personality, processes, and proven deliverables.","language":"Shell","stars":178791,"forks":29223,"issues":298,"topics":[],"license":"MIT","archived":false,"created_at":"2025-10-13T12:12:29Z","updated_at":"2026-12-29T07:21:29Z","pushed_at":"2026-12-28T07:56:32Z","delta":null},{"rank":52,"id":1062897,"name":"gitignore","full_name":"github/gitignore","owner":"github","url":"https://github.com/github/gitignore","avatar":"https://avatars.githubusercontent.com/u/9919?v=4","description":"A collection of useful .gitignore templates","language":"","stars":176940,"forks":81810,"issues":34,"topics":["git","gitignore"],"license":"CC0-1.0","archived":false,"created_at":"2010-11-08T20:17:14Z","updated_at":"2026-12-29T06:50:52Z","pushed_at":"2026-12-11T21:20:32Z","delta":null},{"rank":53,"id":2126244,"name":"bootstrap","full_name":"twbs/bootstrap","owner":"twbs","url":"https://github.com/twbs/bootstrap","avatar":"https://avatars.githubusercontent.com/u/2918581?v=4","description":"The most popular HTML, CSS, and JavaScript framework for developing responsive, mobile first projects on the web.","language":"JavaScript","stars":175699,"forks":78569,"issues":416,"topics":["bootstrap","css","css-framework","html","javascript"],"license":"MIT","archived":false,"created_at":"2011-07-29T21:19:00Z","updated_at":"2026-12-29T06:54:37Z","pushed_at":"2026-12-28T04:18:16Z","delta":null},{"rank":54,"id":1106996539,"name":"ui-ux-pro-max-skill","full_name":"nextlevelbuilder/ui-ux-pro-max-skill","owner":"nextlevelbuilder","url":"https://github.com/nextlevelbuilder/ui-ux-pro-max-skill","avatar":"https://avatars.githubusercontent.com/u/246974152?v=4","description":"An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.","language":"Python","stars":175105,"forks":18128,"issues":242,"topics":["ai-skills","antigravity","claude","claude-code","codex"],"license":"MIT","archived":false,"created_at":"2025-11-30T11:36:31Z","updated_at":"2026-12-29T07:21:50Z","pushed_at":"2026-12-29T04:06:52Z","delta":null},{"rank":55,"id":155220641,"name":"transformers","full_name":"huggingface/transformers","owner":"huggingface","url":"https://github.com/huggingface/transformers","avatar":"https://avatars.githubusercontent.com/u/25720743?v=4","description":"🤗 Transformers: the model-definition framework for state-of-the-art machine learning models in text, vision, audio, and multimodal models, for both inference and training.","language":"Python","stars":170481,"forks":35648,"issues":1281,"topics":["audio","deep-learning","deepseek","gemma","glm"],"license":"Apache-2.0","archived":false,"created_at":"2018-10-29T13:56:00Z","updated_at":"2026-12-29T07:04:20Z","pushed_at":"2026-12-29T01:01:46Z","delta":null},{"rank":56,"id":721767116,"name":"clash-verge-rev","full_name":"clash-verge-rev/clash-verge-rev","owner":"clash-verge-rev","url":"https://github.com/clash-verge-rev/clash-verge-rev","avatar":"https://avatars.githubusercontent.com/u/152534467?v=4","description":"A modern GUI client based on Tauri, designed to run in Windows, macOS and Linux for tailored proxy experience","language":"Rust","stars":168510,"forks":12016,"issues":641,"topics":["clash","clash-meta","clash-verge","linux","mac"],"license":"GPL-3.0","archived":false,"created_at":"2023-11-21T18:24:03Z","updated_at":"2026-12-29T07:15:22Z","pushed_at":"2026-12-29T04:20:36Z","delta":null},{"rank":57,"id":1200597263,"name":"graphify","full_name":"Graphify-Labs/graphify","owner":"Graphify-Labs","url":"https://github.com/Graphify-Labs/graphify","avatar":"https://avatars.githubusercontent.com/u/297659074?v=4","description":"Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowledge graph. A /graphify skill for Claude Code, Cursor, Codex, and Gemini CLI: local deterministic AST parsing, every edge explained, no vector store.","language":"Python","stars":166116,"forks":16069,"issues":2110,"topics":["ai-agents","antigravity","ast","claude-code","code-analysis"],"license":"Apache-2.0","archived":false,"created_at":"2026-04-03T15:49:07Z","updated_at":"2026-12-29T07:21:34Z","pushed_at":"2026-12-28T16:10:02Z","delta":null},{"rank":58,"id":527591471,"name":"stable-diffusion-webui","full_name":"AUTOMATIC1111/stable-diffusion-webui","owner":"AUTOMATIC1111","url":"https://github.com/AUTOMATIC1111/stable-diffusion-webui","avatar":"https://avatars.githubusercontent.com/u/20920490?v=4","description":"Stable Diffusion web UI","language":"Python","stars":165536,"forks":30342,"issues":2521,"topics":["ai","ai-art","deep-learning","diffusion","gradio"],"license":"AGPL-3.0","archived":false,"created_at":"2022-08-22T14:05:26Z","updated_at":"2026-12-29T06:34:12Z","pushed_at":"2026-03-02T07:00:53Z","delta":null},{"rank":59,"id":1031912724,"name":"cc-switch","full_name":"farion1231/cc-switch","owner":"farion1231","url":"https://github.com/farion1231/cc-switch","avatar":"https://avatars.githubusercontent.com/u/44939412?v=4","description":"A cross-platform desktop All-in-One assistant for Claude Code, Codex, OpenCode,DeepSeek Harness and more. Only official website: ccswitch.io","language":"Rust","stars":164827,"forks":10666,"issues":796,"topics":["ai-tools","claude-code","codex","deepseek-harness","desktop-app"],"license":"MIT","archived":false,"created_at":"2025-08-04T14:16:16Z","updated_at":"2026-12-29T07:19:23Z","pushed_at":"2026-12-29T03:56:52Z","delta":null},{"rank":60,"id":626805178,"name":"dify","full_name":"langgenius/dify","owner":"langgenius","url":"https://github.com/langgenius/dify","avatar":"https://avatars.githubusercontent.com/u/127165244?v=4","description":"Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack.","language":"Python","stars":163906,"forks":26035,"issues":1827,"topics":["agent","agentic-ai","agentic-framework","agentic-workflow","ai"],"license":"Apache-2.0","archived":false,"created_at":"2023-04-12T07:40:24Z","updated_at":"2026-12-29T07:11:54Z","pushed_at":"2026-12-29T07:17:57Z","delta":null},{"rank":61,"id":35955666,"name":"the-art-of-command-line","full_name":"jlevy/the-art-of-command-line","owner":"jlevy","url":"https://github.com/jlevy/the-art-of-command-line","avatar":"https://avatars.githubusercontent.com/u/2058167?v=4","description":"Master the command line, in one page","language":"","stars":163025,"forks":14831,"issues":263,"topics":["bash","documentation","linux","macos","unix"],"license":"","archived":false,"created_at":"2015-05-20T15:11:03Z","updated_at":"2026-12-29T06:51:51Z","pushed_at":"2024-06-25T18:13:44Z","delta":null},{"rank":62,"id":701547123,"name":"open-webui","full_name":"open-webui/open-webui","owner":"open-webui","url":"https://github.com/open-webui/open-webui","avatar":"https://avatars.githubusercontent.com/u/158137808?v=4","description":"User-friendly AI Interface (Supports Ollama, OpenAI API, ...)","language":"Svelte","stars":162394,"forks":23520,"issues":311,"topics":["ai","llm","llm-ui","llm-webui","llms"],"license":"","archived":false,"created_at":"2023-10-06T22:08:27Z","updated_at":"2026-12-29T07:06:46Z","pushed_at":"2026-12-29T05:13:00Z","delta":null},{"rank":63,"id":937253475,"name":"claude-code","full_name":"anthropics/claude-code","owner":"anthropics","url":"https://github.com/anthropics/claude-code","avatar":"https://avatars.githubusercontent.com/u/76263028?v=4","description":"Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps you code faster by executing routine tasks, explaining complex code, and handling git workflows - all through natural language commands.","language":"TypeScript","stars":160846,"forks":24908,"issues":12805,"topics":[],"license":"","archived":false,"created_at":"2025-02-22T17:41:21Z","updated_at":"2026-12-29T07:14:38Z","pushed_at":"2026-12-29T06:20:04Z","delta":null},{"rank":64,"id":132464395,"name":"JavaGuide","full_name":"Snailclimb/JavaGuide","owner":"Snailclimb","url":"https://github.com/Snailclimb/JavaGuide","avatar":"https://avatars.githubusercontent.com/u/29880145?v=4","description":"从 Java 面试到后端 + AI 全栈开发，覆盖 Java、Go、Python、计算机基础、数据库、分布式、高并发、系统设计、AI 应用开发和 AI 编程。","language":"JavaScript","stars":160017,"forks":46027,"issues":17,"topics":["agent","ai","context-engineering","deepseek","interview"],"license":"Apache-2.0","archived":false,"created_at":"2018-05-07T13:27:00Z","updated_at":"2026-12-29T07:14:33Z","pushed_at":"2026-12-28T13:54:40Z","delta":null},{"rank":65,"id":111583593,"name":"scrcpy","full_name":"Genymobile/scrcpy","owner":"Genymobile","url":"https://github.com/Genymobile/scrcpy","avatar":"https://avatars.githubusercontent.com/u/3427627?v=4","description":"Display and control your Android device","language":"C","stars":159507,"forks":14583,"issues":3006,"topics":["android","c","camera","ffmpeg","libav"],"license":"Apache-2.0","archived":false,"created_at":"2017-11-21T18:00:27Z","updated_at":"2026-12-29T07:12:13Z","pushed_at":"2026-12-27T11:16:27Z","delta":null},{"rank":66,"id":599320067,"name":"langflow","full_name":"langflow-ai/langflow","owner":"langflow-ai","url":"https://github.com/langflow-ai/langflow","avatar":"https://avatars.githubusercontent.com/u/85702467?v=4","description":"Langflow is a powerful tool for building and deploying AI-powered agents and workflows.","language":"Python","stars":157573,"forks":10575,"issues":1563,"topics":["agents","chatgpt","generative-ai","large-language-models","multiagent"],"license":"MIT","archived":false,"created_at":"2023-02-08T22:28:03Z","updated_at":"2026-12-29T06:49:35Z","pushed_at":"2026-12-29T07:07:45Z","delta":null},{"rank":67,"id":1042367133,"name":"spec-kit","full_name":"github/spec-kit","owner":"github","url":"https://github.com/github/spec-kit","avatar":"https://avatars.githubusercontent.com/u/9919?v=4","description":"💫 Toolkit to help you get started with SDD or any other process!","language":"Python","stars":157447,"forks":14113,"issues":257,"topics":["ai","copilot","development","engineering","prd"],"license":"MIT","archived":false,"created_at":"2025-08-21T22:54:31Z","updated_at":"2026-12-29T07:20:17Z","pushed_at":"2026-12-24T21:53:14Z","delta":null},{"rank":68,"id":589831718,"name":"ComfyUI","full_name":"Comfy-Org/ComfyUI","owner":"Comfy-Org","url":"https://github.com/Comfy-Org/ComfyUI","avatar":"https://avatars.githubusercontent.com/u/166579949?v=4","description":"The most powerful and modular diffusion model GUI, api and backend with a graph/nodes interface. The fastest local inference engine in the world.","language":"Python","stars":153692,"forks":18577,"issues":5983,"topics":["ai","comfy","comfyui","python","pytorch"],"license":"GPL-3.0","archived":false,"created_at":"2023-01-17T03:15:56Z","updated_at":"2026-12-29T07:21:32Z","pushed_at":"2026-12-28T22:14:26Z","delta":null},{"rank":69,"id":552661142,"name":"langchain","full_name":"langchain-ai/langchain","owner":"langchain-ai","url":"https://github.com/langchain-ai/langchain","avatar":"https://avatars.githubusercontent.com/u/126733545?v=4","description":"The agent engineering platform.","language":"Python","stars":151320,"forks":25411,"issues":886,"topics":["agents","ai","ai-agents","anthropic","chatgpt"],"license":"MIT","archived":false,"created_at":"2022-10-17T02:58:36Z","updated_at":"2026-12-29T07:08:51Z","pushed_at":"2026-12-29T02:04:11Z","delta":null},{"rank":70,"id":770153867,"name":"MoneyPrinterTurbo","full_name":"harry0703/MoneyPrinterTurbo","owner":"harry0703","url":"https://github.com/harry0703/MoneyPrinterTurbo","avatar":"https://avatars.githubusercontent.com/u/4928832?v=4","description":"利用 AI 大模型和自动化工作流，根据主题或关键词一键生成高清短视频。Generate HD short videos from a topic or keyword with an automated AI workflow.","language":"Python","stars":151223,"forks":24466,"issues":126,"topics":["ai-video-generator","content-creation","ffmpeg","instagram-reels","llm"],"license":"MIT","archived":false,"created_at":"2024-03-11T02:57:34Z","updated_at":"2026-12-29T07:18:56Z","pushed_at":"2026-12-28T02:27:05Z","delta":null},{"rank":71,"id":793375104,"name":"awesome-llm-apps","full_name":"Shubhamsaboo/awesome-llm-apps","owner":"Shubhamsaboo","url":"https://github.com/Shubhamsaboo/awesome-llm-apps","avatar":"https://avatars.githubusercontent.com/u/31396011?v=4","description":"100+ AI Agents, Agent Skills and RAG Apps - Free and Open Source.","language":"Python","stars":149852,"forks":22145,"issues":5,"topics":["agents","llms","python","rag"],"license":"Apache-2.0","archived":false,"created_at":"2024-04-29T05:30:25Z","updated_at":"2026-12-29T07:15:16Z","pushed_at":"2026-12-28T23:34:23Z","delta":null},{"rank":72,"id":1197515131,"name":"awesome-design-md","full_name":"VoltAgent/awesome-design-md","owner":"VoltAgent","url":"https://github.com/VoltAgent/awesome-design-md","avatar":"https://avatars.githubusercontent.com/u/201282378?v=4","description":"A collection of DESIGN.md files analysis by popular brand design systems. Drop one into your project and let coding agents generate a matching UI.","language":"","stars":148174,"forks":15730,"issues":312,"topics":["awesome-list","design-md","design-system","design-tokens","figma"],"license":"MIT","archived":false,"created_at":"2026-03-31T16:37:01Z","updated_at":"2026-12-29T07:20:52Z","pushed_at":"2026-12-21T15:13:32Z","delta":null},{"rank":73,"id":6498492,"name":"javascript","full_name":"airbnb/javascript","owner":"airbnb","url":"https://github.com/airbnb/javascript","avatar":"https://avatars.githubusercontent.com/u/698437?v=4","description":"JavaScript Style Guide","language":"JavaScript","stars":148028,"forks":26433,"issues":172,"topics":["arrow-functions","es2015","es2016","es2017","es2018"],"license":"MIT","archived":false,"created_at":"2012-11-01T23:13:50Z","updated_at":"2026-12-29T06:46:51Z","pushed_at":"2026-04-16T19:24:09Z","delta":null},{"rank":74,"id":157616880,"name":"iptv","full_name":"iptv-org/iptv","owner":"iptv-org","url":"https://github.com/iptv-org/iptv","avatar":"https://avatars.githubusercontent.com/u/55937028?v=4","description":"Collection of publicly available IPTV channels from all over the world","language":"TypeScript","stars":147919,"forks":8829,"issues":64,"topics":["iptv","m3u","playlist","streams","tv"],"license":"Unlicense","archived":false,"created_at":"2018-11-14T22:00:57Z","updated_at":"2026-12-29T07:07:48Z","pushed_at":"2026-12-29T03:47:53Z","delta":null},{"rank":75,"id":32484381,"name":"free-for-dev","full_name":"ripienaar/free-for-dev","owner":"ripienaar","url":"https://github.com/ripienaar/free-for-dev","avatar":"https://avatars.githubusercontent.com/u/82342?v=4","description":"A list of SaaS, PaaS and IaaS offerings that have free tiers of interest to devops and infradev","language":"HTML","stars":146670,"forks":16011,"issues":18,"topics":["awesome-list","free-for-developers"],"license":"","archived":false,"created_at":"2015-03-18T21:06:26Z","updated_at":"2026-12-29T06:36:28Z","pushed_at":"2026-12-28T08:32:34Z","delta":null},{"rank":76,"id":1179264259,"name":"gstack","full_name":"garrytan/gstack","owner":"garrytan","url":"https://github.com/garrytan/gstack","avatar":"https://avatars.githubusercontent.com/u/19957?v=4","description":"Ship agent-written code you can trust: review, QA, a destructive-command guard and PRs that carry their own evidence, for Claude Code and other coding agents.","language":"TypeScript","stars":146283,"forks":21571,"issues":76,"topics":["agent-skills","ai-agents","claude-code","code-review","codex"],"license":"MIT","archived":false,"created_at":"2026-03-11T21:22:45Z","updated_at":"2026-12-29T07:22:16Z","pushed_at":"2026-12-29T07:20:57Z","delta":null},{"rank":77,"id":943398999,"name":"system-prompts-and-models-of-ai-tools","full_name":"x1xhlol/system-prompts-and-models-of-ai-tools","owner":"x1xhlol","url":"https://github.com/x1xhlol/system-prompts-and-models-of-ai-tools","avatar":"https://avatars.githubusercontent.com/u/185671340?v=4","description":"FULL Augment Code, Claude Code, Cluely, CodeBuddy, Comet, Cursor, Devin AI, Junie, Kiro, Leap.new, Lovable, Manus, NotionAI, Orchids.app, Perplexity, Poke, Qoder, Replit, Same.dev, Trae, Traycer AI, VSCode Agent, Warp.dev, Windsurf, Xcode, Z.ai Code, Dia & v0. (And other Open Sourced) System Prompts, Internal Tools & AI Models","language":"","stars":145299,"forks":34485,"issues":160,"topics":["ai","bolt","cluely","copilot","cursor"],"license":"GPL-3.0","archived":false,"created_at":"2025-03-05T16:38:29Z","updated_at":"2026-12-29T06:55:37Z","pushed_at":"2026-10-12T15:19:01Z","delta":null},{"rank":78,"id":62607227,"name":"tech-interview-handbook","full_name":"yangshun/tech-interview-handbook","owner":"yangshun","url":"https://github.com/yangshun/tech-interview-handbook","avatar":"https://avatars.githubusercontent.com/u/1315101?v=4","description":"Curated coding interview preparation materials for busy software engineers","language":"TypeScript","stars":144176,"forks":16915,"issues":42,"topics":["algorithm","algorithm-interview","algorithm-interview-questions","algorithms","behavioral-interviews"],"license":"MIT","archived":false,"created_at":"2016-07-05T05:00:48Z","updated_at":"2026-12-29T06:14:21Z","pushed_at":"2026-12-29T02:34:18Z","delta":null},{"rank":79,"id":70107786,"name":"next.js","full_name":"vercel/next.js","owner":"vercel","url":"https://github.com/vercel/next.js","avatar":"https://avatars.githubusercontent.com/u/14985020?v=4","description":"The React Framework","language":"JavaScript","stars":144174,"forks":32190,"issues":4407,"topics":["blog","browser","compiler","components","hybrid"],"license":"MIT","archived":false,"created_at":"2016-10-05T23:32:51Z","updated_at":"2026-12-29T07:12:10Z","pushed_at":"2026-12-29T05:18:14Z","delta":null},{"rank":80,"id":184456251,"name":"PowerToys","full_name":"microsoft/PowerToys","owner":"microsoft","url":"https://github.com/microsoft/PowerToys","avatar":"https://avatars.githubusercontent.com/u/6154722?v=4","description":"Microsoft PowerToys is a collection of utilities that supercharge productivity and customization on Windows","language":"C","stars":143196,"forks":8811,"issues":6318,"topics":["advanced-paste","color-picker","command-palette","desktop","fancyzones"],"license":"MIT","archived":false,"created_at":"2019-05-01T17:44:02Z","updated_at":"2026-12-29T07:11:13Z","pushed_at":"2026-12-29T05:40:07Z","delta":null},{"rank":81,"id":1039520,"name":"youtube-dl","full_name":"ytdl-org/youtube-dl","owner":"ytdl-org","url":"https://github.com/ytdl-org/youtube-dl","avatar":"https://avatars.githubusercontent.com/u/48381040?v=4","description":"Command-line program to download videos from YouTube.com and other video sites","language":"Python","stars":141897,"forks":10679,"issues":4095,"topics":[],"license":"Unlicense","archived":false,"created_at":"2010-10-31T14:35:07Z","updated_at":"2026-12-29T03:51:04Z","pushed_at":"2026-11-28T17:21:40Z","delta":null},{"rank":82,"id":612354784,"name":"llama.cpp","full_name":"ggml-org/llama.cpp","owner":"ggml-org","url":"https://github.com/ggml-org/llama.cpp","avatar":"https://avatars.githubusercontent.com/u/134263123?v=4","description":"LLM inference in C/C++","language":"C++","stars":141121,"forks":28061,"issues":3521,"topics":["ggml"],"license":"MIT","archived":false,"created_at":"2023-03-10T18:58:00Z","updated_at":"2026-12-29T07:17:18Z","pushed_at":"2026-12-29T07:06:23Z","delta":null},{"rank":83,"id":965415649,"name":"codex","full_name":"openai/codex","owner":"openai","url":"https://github.com/openai/codex","avatar":"https://avatars.githubusercontent.com/u/14957082?v=4","description":"Coding agent that runs in your terminal","language":"Rust","stars":140511,"forks":22252,"issues":31512,"topics":[],"license":"Apache-2.0","archived":false,"created_at":"2025-04-13T05:37:54Z","updated_at":"2026-12-29T07:01:43Z","pushed_at":"2026-12-28T18:09:12Z","delta":null},{"rank":84,"id":23096959,"name":"go","full_name":"golang/go","owner":"golang","url":"https://github.com/golang/go","avatar":"https://avatars.githubusercontent.com/u/4314092?v=4","description":"The Go programming language","language":"Go","stars":138718,"forks":19619,"issues":10397,"topics":["go","golang","language","programming-language"],"license":"BSD-3-Clause","archived":false,"created_at":"2014-08-19T04:33:40Z","updated_at":"2026-12-29T07:17:05Z","pushed_at":"2026-12-29T02:21:06Z","delta":null},{"rank":85,"id":231283452,"name":"excalidraw","full_name":"excalidraw/excalidraw","owner":"excalidraw","url":"https://github.com/excalidraw/excalidraw","avatar":"https://avatars.githubusercontent.com/u/59452120?v=4","description":"Virtual whiteboard for sketching hand-drawn like diagrams","language":"TypeScript","stars":138279,"forks":16794,"issues":3963,"topics":["canvas","collaboration","diagrams","drawing","hacktoberfest"],"license":"MIT","archived":false,"created_at":"2020-01-02T01:04:43Z","updated_at":"2026-12-29T07:05:57Z","pushed_at":"2026-12-28T10:51:00Z","delta":null},{"rank":86,"id":299354207,"name":"rustdesk","full_name":"rustdesk/rustdesk","owner":"rustdesk","url":"https://github.com/rustdesk/rustdesk","avatar":"https://avatars.githubusercontent.com/u/71636191?v=4","description":"An open-source remote desktop application designed for self-hosting, as an alternative to TeamViewer.","language":"Rust","stars":138273,"forks":22876,"issues":314,"topics":["android","anydesk","dart","flatpak","flutter"],"license":"AGPL-3.0","archived":false,"created_at":"2020-09-28T15:36:08Z","updated_at":"2026-12-29T07:08:07Z","pushed_at":"2026-12-29T07:20:16Z","delta":null},{"rank":87,"id":1206390571,"name":"VoiceStudio","full_name":"debpalash/VoiceStudio","owner":"debpalash","url":"https://github.com/debpalash/VoiceStudio","avatar":"https://avatars.githubusercontent.com/u/4178343?v=4","description":"VoiceStudio is the open-source, fully-local ElevenLabs alternative — voice cloning, voice design, video dubbing, dictation, transcription & audiobook creation in 646 languages.","language":"Python","stars":137395,"forks":15414,"issues":7,"topics":["ai","audiobook","cuda","dubbing","elevenlabs-alternative"],"license":"AGPL-3.0","archived":false,"created_at":"2026-04-09T21:40:26Z","updated_at":"2026-12-29T07:21:33Z","pushed_at":"2026-12-29T07:01:33Z","delta":null},{"rank":88,"id":241576270,"name":"fucking-algorithm","full_name":"labuladong/fucking-algorithm","owner":"labuladong","url":"https://github.com/labuladong/fucking-algorithm","avatar":"https://avatars.githubusercontent.com/u/37220920?v=4","description":"Crack LeetCode, not only how, but also why.","language":"Markdown","stars":136169,"forks":23436,"issues":1,"topics":["algorithms","computer-science","data-structures","dynamic-programming","dynamic-programming-algorithm"],"license":"","archived":false,"created_at":"2020-02-19T09:01:23Z","updated_at":"2026-12-29T07:07:50Z","pushed_at":"2026-10-18T11:43:51Z","delta":null},{"rank":89,"id":1162099055,"name":"taste-skill","full_name":"Leonxlnx/taste-skill","owner":"Leonxlnx","url":"https://github.com/Leonxlnx/taste-skill","avatar":"https://avatars.githubusercontent.com/u/219127460?v=4","description":"Agent skills that give coding agents taste: art direction, reference images and a browser check instead of generic AI pages","language":"JavaScript","stars":134731,"forks":9176,"issues":82,"topics":["agent-skills","ai-agents","anti-slop","claude-code","codex"],"license":"MIT","archived":false,"created_at":"2026-02-19T21:44:05Z","updated_at":"2026-12-29T07:21:19Z","pushed_at":"2026-12-28T16:57:34Z","delta":null},{"rank":90,"id":561730219,"name":"hello-algo","full_name":"krahets/hello-algo","owner":"krahets","url":"https://github.com/krahets/hello-algo","avatar":"https://avatars.githubusercontent.com/u/26993056?v=4","description":"《Hello 算法》：动画图解、一键运行的数据结构与算法教程。支持简中、繁中、English、日本語，提供 Python, Java, C++, C, C#, JS, Go, Swift, Rust, Ruby, Kotlin, TS, Dart 等代码实现","language":"Python","stars":133661,"forks":15582,"issues":14,"topics":["algo","algorithm","algorithms","book","data-structure"],"license":"","archived":false,"created_at":"2022-11-04T11:08:34Z","updated_at":"2026-12-29T06:47:54Z","pushed_at":"2026-12-29T04:30:49Z","delta":null},{"rank":91,"id":1097346685,"name":"impeccable","full_name":"pbakaus/impeccable","owner":"pbakaus","url":"https://github.com/pbakaus/impeccable","avatar":"https://avatars.githubusercontent.com/u/43004?v=4","description":"The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.","language":"Rust","stars":132340,"forks":8120,"issues":80,"topics":["agent-skills","ai","anti-slop","design","slop"],"license":"Apache-2.0","archived":false,"created_at":"2025-11-16T01:52:04Z","updated_at":"2026-12-29T07:21:14Z","pushed_at":"2026-12-29T02:24:16Z","delta":null},{"rank":92,"id":585146387,"name":"ui","full_name":"shadcn-ui/ui","owner":"shadcn-ui","url":"https://github.com/shadcn-ui/ui","avatar":"https://avatars.githubusercontent.com/u/139895814?v=4","description":"Composable, accessible components with thoughtful defaults. Build your own component library with code you can customize, extend, and make your own.","language":"TypeScript","stars":131898,"forks":11221,"issues":1820,"topics":["ai","base-ui","components","gen-ui","generative-ai"],"license":"MIT","archived":false,"created_at":"2023-01-04T12:43:27Z","updated_at":"2026-12-29T07:07:22Z","pushed_at":"2026-12-29T07:07:32Z","delta":null},{"rank":93,"id":1035029907,"name":"pi","full_name":"earendil-works/pi","owner":"earendil-works","url":"https://github.com/earendil-works/pi","avatar":"https://avatars.githubusercontent.com/u/207902832?v=4","description":"AI agent toolkit: unified LLM API, agent loop, TUI, coding agent CLI","language":"TypeScript","stars":130352,"forks":16980,"issues":329,"topics":[],"license":"MIT","archived":false,"created_at":"2025-08-09T14:03:50Z","updated_at":"2026-12-29T07:17:43Z","pushed_at":"2026-12-28T02:37:20Z","delta":null},{"rank":94,"id":112507086,"name":"30-seconds-of-code","full_name":"Chalarangelo/30-seconds-of-code","owner":"Chalarangelo","url":"https://github.com/Chalarangelo/30-seconds-of-code","avatar":"https://avatars.githubusercontent.com/u/8281875?v=4","description":"Coding articles to level up your development skills","language":"JavaScript","stars":129906,"forks":12502,"issues":2,"topics":["astro","awesome-list","css","education","es6-javascript"],"license":"CC-BY-4.0","archived":false,"created_at":"2017-11-29T17:35:03Z","updated_at":"2026-12-29T06:27:48Z","pushed_at":"2026-12-23T20:32:13Z","delta":null},{"rank":95,"id":55076063,"name":"Awesome-Hacking","full_name":"Hack-with-Github/Awesome-Hacking","owner":"Hack-with-Github","url":"https://github.com/Hack-with-Github/Awesome-Hacking","avatar":"https://avatars.githubusercontent.com/u/18143746?v=4","description":"A collection of various awesome lists for hackers, pentesters and security researchers","language":"","stars":129526,"forks":11254,"issues":55,"topics":["android","awesome","bug-bounty","fuzzing","hacking"],"license":"CC0-1.0","archived":false,"created_at":"2016-03-30T15:47:10Z","updated_at":"2026-12-29T06:45:29Z","pushed_at":"2026-10-27T01:45:58Z","delta":null},{"rank":96,"id":1201173969,"name":"caveman","full_name":"JuliusBrussee/caveman","owner":"JuliusBrussee","url":"https://github.com/JuliusBrussee/caveman","avatar":"https://avatars.githubusercontent.com/u/104168679?v=4","description":"why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.","language":"Go","stars":129302,"forks":7571,"issues":225,"topics":["ai","anthropic","caveman","claude","claude-code"],"license":"Apache-2.0","archived":false,"created_at":"2026-04-04T10:03:00Z","updated_at":"2026-12-29T07:18:00Z","pushed_at":"2026-12-28T16:39:55Z","delta":null},{"rank":97,"id":1165277268,"name":"Agent-Reach","full_name":"Panniantong/Agent-Reach","owner":"Panniantong","url":"https://github.com/Panniantong/Agent-Reach","avatar":"https://avatars.githubusercontent.com/u/73925474?v=4","description":"Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu — one CLI, zero API fees.","language":"Python","stars":129197,"forks":11633,"issues":305,"topics":["agent-infrastructure","ai-agent","ai-search","automation","bilibili"],"license":"MIT","archived":false,"created_at":"2026-02-24T02:10:24Z","updated_at":"2026-12-29T07:22:04Z","pushed_at":"2026-12-28T09:25:09Z","delta":null},{"rank":98,"id":20580498,"name":"kubernetes","full_name":"kubernetes/kubernetes","owner":"kubernetes","url":"https://github.com/kubernetes/kubernetes","avatar":"https://avatars.githubusercontent.com/u/13629408?v=4","description":"Production-Grade Container Scheduling and Management","language":"Go","stars":127999,"forks":44649,"issues":3369,"topics":["cncf","containers","go","kubernetes"],"license":"Apache-2.0","archived":false,"created_at":"2014-06-06T22:56:04Z","updated_at":"2026-12-29T06:45:24Z","pushed_at":"2026-12-29T00:22:18Z","delta":null},{"rank":99,"id":909213664,"name":"TradingAgents","full_name":"TauricResearch/TradingAgents","owner":"TauricResearch","url":"https://github.com/TauricResearch/TradingAgents","avatar":"https://avatars.githubusercontent.com/u/192884433?v=4","description":"TradingAgents: Towards Agentic Finance Research","language":"TypeScript","stars":127730,"forks":24310,"issues":205,"topics":["agent","finance","investment","llm","multiagent"],"license":"Apache-2.0","archived":false,"created_at":"2024-12-28T03:31:08Z","updated_at":"2026-12-29T07:03:25Z","pushed_at":"2026-12-23T21:09:35Z","delta":null},{"rank":100,"id":1158722119,"name":"agent-skills","full_name":"addyosmani/agent-skills","owner":"addyosmani","url":"https://github.com/addyosmani/agent-skills","avatar":"https://avatars.githubusercontent.com/u/110953?v=4","description":"Production-grade engineering skills for AI coding agents.","language":"JavaScript","stars":127270,"forks":13245,"issues":153,"topics":["agent-skills","antigravity","claude-code","codex","cursor"],"license":"MIT","archived":false,"created_at":"2026-02-15T20:20:26Z","updated_at":"2026-12-29T07:11:26Z","pushed_at":"2026-12-23T22:32:00Z","delta":null}]};
+  var ITEMS = Array.isArray(DATA.items) ? DATA.items : [];
+  var TOTAL = ITEMS.length;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var listEl = $("list");
+  var emptyEl = $("empty");
+  var summaryEl = $("resultSummary");
+  var searchInput = $("search");
+  var searchBox = $("searchBox");
+  var clearBtn = $("clearSearch");
+  var chipsEl = $("langChips");
+  var sortSelect = $("sortSelect");
+  var resetBtn = $("resetFilters");
+  var toTop = $("toTop");
+
+  var state = { query: "", language: "__all", sort: "rank" };
+
+  var numberFormat = new Intl.NumberFormat("en-US");
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var LANGUAGE_COLORS = {
+    "JavaScript": "#f1e05a",
+    "TypeScript": "#3178c6",
+    "Python": "#3572A5",
+    "Go": "#00ADD8",
+    "Rust": "#dea584",
+    "Java": "#b07219",
+    "C": "#555555",
+    "C++": "#f34b7d",
+    "C#": "#178600",
+    "Shell": "#89e051",
+    "HTML": "#e34c26",
+    "CSS": "#563d7c",
+    "Vue": "#41b883",
+    "Swift": "#F05138",
+    "Kotlin": "#A97BFF",
+    "Dart": "#00B4AB",
+    "Ruby": "#701516",
+    "PHP": "#4F5D95",
+    "Jupyter Notebook": "#DA5B0B",
+    "Objective-C": "#438eff",
+    "Lua": "#000080",
+    "Zig": "#ec915c",
+    "Markdown": "#083fa1",
+    "MDX": "#fcb32c",
+    "Astro": "#ff5a03",
+    "Svelte": "#ff3e00",
+    "Scala": "#c22d40",
+    "Haskell": "#5e5086",
+    "Elixir": "#6e4a7e",
+    "Clojure": "#db5855",
+    "R": "#198CE7",
+    "Dockerfile": "#384d54",
+    "PowerShell": "#012456",
+    "Perl": "#0298c3",
+    "Julia": "#a270ba",
+    "Nix": "#7e7eff",
+    "Vim Script": "#199f4b",
+    "Makefile": "#427819",
+    "TeX": "#3D6117"
+  };
+
+  function esc(value) {
+    return String(value == null ? "" : value).replace(/[&<>"']/g, function (ch) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+    });
+  }
+
+  function count(value) {
+    return numberFormat.format(Math.max(0, Number(value) || 0));
+  }
+
+  function compactCN(value) {
+    var n = Number(value) || 0;
+    if (n >= 100000000) return (n / 100000000).toFixed(2).replace(/\.?0+$/, "") + " 亿";
+    if (n >= 10000) return (n / 10000).toFixed(1).replace(/\.0$/, "") + " 万";
+    return count(n);
+  }
+
+  function safeRepoUrl(item) {
+    if (/^https:\/\/github\.com\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(item.url || "")) {
+      return item.url;
+    }
+    return "https://github.com/" + encodeURIComponent(item.owner || "") + "/" + encodeURIComponent(item.name || "");
+  }
+
+  function avatarUrl(item) {
+    if (/^https:\/\/avatars\.githubusercontent\.com\//.test(item.avatar || "")) {
+      return item.avatar;
+    }
+    return "https://github.com/" + encodeURIComponent(item.owner || "") + ".png?size=80";
+  }
+
+  function langColor(language) {
+    return LANGUAGE_COLORS[language] || "#8b949e";
+  }
+
+  function formatUpdatedAt(iso) {
+    var date = new Date(iso);
+    if (isNaN(date.getTime())) return "更新时间未知";
+    try {
+      var parts = new Intl.DateTimeFormat("zh-CN", {
+        timeZone: "Asia/Shanghai",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false
+      }).formatToParts(date);
+      var map = {};
+      parts.forEach(function (part) { map[part.type] = part.value; });
+      return "更新于 " + map.year + "." + map.month + "." + map.day + " " + map.hour + ":" + map.minute;
+    } catch (error) {
+      return "更新于 " + date.toLocaleString("zh-CN");
+    }
+  }
+
+  function deltaText(delta) {
+    if (delta == null) return "";
+    if (delta > 0) return "+" + count(delta);
+    if (delta < 0) return "−" + count(Math.abs(delta));
+    return "0";
+  }
+
+  // Summary stats
+  var totalStars = ITEMS.reduce(function (sum, item) { return sum + (Number(item.stars) || 0); }, 0);
+  var risingCount = ITEMS.filter(function (item) { return typeof item.delta === "number" && item.delta > 0; }).length;
+  var hasDelta = ITEMS.some(function (item) { return typeof item.delta === "number"; });
+  var languages = {};
+  ITEMS.forEach(function (item) {
+    var key = item.language || "__none";
+    languages[key] = (languages[key] || 0) + 1;
+  });
+  var languageEntries = Object.keys(languages).map(function (key) {
+    return { key: key, count: languages[key], label: key === "__none" ? "未标注" : key };
+  }).sort(function (a, b) {
+    return b.count - a.count || a.label.localeCompare(b.label);
+  });
+  var knownLanguageCount = languageEntries.filter(function (entry) { return entry.key !== "__none"; }).length;
+
+  $("statCount").textContent = count(TOTAL);
+  $("statStars").textContent = compactCN(totalStars);
+  $("statStars").title = count(totalStars) + " stars";
+  $("statStarsNote").textContent = "TOP " + TOTAL + " 合计";
+  $("statLangs").textContent = count(knownLanguageCount);
+  if (hasDelta) {
+    $("statUp").textContent = count(risingCount);
+    $("statUpNote").textContent = DATA.delta_base ? "对比 " + DATA.delta_base.slice(5) + " 数据" : "对比上次采集";
+  } else {
+    $("statUp").textContent = "—";
+    $("statUpNote").textContent = "次日开始生成对比";
+  }
+  $("updatedAt").textContent = formatUpdatedAt(DATA.generated_at);
+  document.title = "GitHub Top 100 · " + (DATA.generated_date_cn || "每日更新") + " 热度看板";
+
+  // Language chips
+  function renderChips() {
+    var html = '<button class="chip" type="button" data-lang="__all" aria-pressed="' + (state.language === "__all") + '">全部</button>';
+    languageEntries.forEach(function (entry) {
+      html += '<button class="chip" type="button" data-lang="' + esc(entry.key) + '" aria-pressed="' + (state.language === entry.key) + '" title="' + esc(entry.label) + " · " + entry.count + ' 个项目">' + esc(entry.label) + "</button>";
+    });
+    chipsEl.innerHTML = html;
+  }
+
+  function updateChipState() {
+    var chips = chipsEl.querySelectorAll(".chip");
+    for (var i = 0; i < chips.length; i++) {
+      chips[i].setAttribute("aria-pressed", String(chips[i].getAttribute("data-lang") === state.language));
+    }
+  }
+
+  function getFilteredItems() {
+    var query = state.query.trim().toLowerCase();
+    var filtered = ITEMS.filter(function (item) {
+      if (state.language !== "__all") {
+        var key = item.language || "__none";
+        if (key !== state.language) return false;
+      }
+      if (!query) return true;
+      var haystack = [
+        item.full_name,
+        item.name,
+        item.owner,
+        item.description,
+        item.language,
+        item.license,
+        (item.topics || []).join(" ")
+      ].join(" ").toLowerCase();
+      return haystack.indexOf(query) !== -1;
+    });
+
+    filtered.sort(function (a, b) {
+      if (state.sort === "delta") {
+        var da = typeof a.delta === "number" ? a.delta : -Infinity;
+        var db = typeof b.delta === "number" ? b.delta : -Infinity;
+        return db - da || a.rank - b.rank;
+      }
+      if (state.sort === "forks") {
+        return (b.forks || 0) - (a.forks || 0) || a.rank - b.rank;
+      }
+      return a.rank - b.rank;
+    });
+    return filtered;
+  }
+
+  function cardHtml(item) {
+    var language = item.language || "";
+    var languageLabel = language || "未标注";
+    var dotColor = language ? langColor(language) : "#8b949e";
+    var description = item.description
+      ? '<p class="repo-desc">' + esc(item.description) + "</p>"
+      : '<p class="repo-desc empty">这个项目还没有填写描述。</p>';
+
+    var topics = (item.topics || []).slice(0, 3).map(function (topic) {
+      return '<span class="topic">#' + esc(topic) + "</span>";
+    }).join("");
+
+    var delta = "";
+    if (typeof item.delta === "number") {
+      var cls = item.delta > 0 ? "up" : (item.delta < 0 ? "down" : "flat");
+      var arrow = item.delta > 0 ? "↑ " : (item.delta < 0 ? "↓ " : "");
+      delta = '<span class="delta ' + cls + '" title="' + esc("较 " + (DATA.delta_base || "上次") + " 新增") + '">' + arrow + deltaText(item.delta).replace(/^[+−]/, "") + "</span>";
+    }
+
+    var license = item.license ? '<span class="license">' + esc(item.license) + "</span>" : "";
+    var archived = item.archived ? '<span class="license">已归档</span>' : "";
+    var rankClass = item.rank <= 3 ? " rank-" + item.rank : "";
+    var rankLabel = item.rank < 10 ? "0" + item.rank : String(item.rank);
+
+    return (
+      '<article class="repo-card' + rankClass + '" role="listitem">' +
+        '<div class="repo-head">' +
+          '<span class="rank" title="总榜第 ' + item.rank + ' 名">' + rankLabel + "</span>" +
+          '<img class="avatar" src="' + esc(avatarUrl(item)) + '" alt="" width="38" height="38" loading="lazy" decoding="async">' +
+          '<div class="repo-title">' +
+            '<span class="repo-owner">' + esc(item.owner) + " /</span>" +
+            '<a class="repo-name" href="' + esc(safeRepoUrl(item)) + '" target="_blank" rel="noopener noreferrer" title="' + esc(item.full_name) + '">' + esc(item.name) + "</a>" +
+          "</div>" +
+          '<svg class="repo-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>' +
+        "</div>" +
+        description +
+        '<div class="topics">' + topics + "</div>" +
+        '<div class="repo-foot">' +
+          '<span class="lang"><i class="lang-dot" style="background:' + dotColor + '"></i>' + esc(languageLabel) + "</span>" +
+          '<span class="foot-divider" aria-hidden="true"></span>' +
+          '<span class="metric" title="' + count(item.stars) + ' stars"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.8 5.8 6.4.9-4.6 4.5 1.1 6.3-5.7-3-5.7 3 1.1-6.3L2.8 9.3l6.4-.9z"/></svg>' + count(item.stars) + "</span>" +
+          '<span class="metric" title="' + count(item.forks) + ' forks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.2"/><circle cx="18" cy="5" r="2.2"/><circle cx="12" cy="19" r="2.2"/><path d="M6 7.2v2.6a3 3 0 003 3h6a3 3 0 003-3V7.2M12 12.8v4"/></svg>' + count(item.forks) + "</span>" +
+          '<span class="foot-right">' + archived + delta + license + "</span>" +
+        "</div>" +
+      "</article>"
+    );
+  }
+
+  function render() {
+    var filtered = getFilteredItems();
+
+    if (!filtered.length) {
+      listEl.innerHTML = "";
+      listEl.hidden = true;
+      emptyEl.hidden = false;
+    } else {
+      emptyEl.hidden = true;
+      listEl.hidden = false;
+      listEl.innerHTML = filtered.map(cardHtml).join("");
+    }
+
+    var suffix = "";
+    if (state.query.trim() || state.language !== "__all") {
+      suffix = " · 共 " + TOTAL + " 个项目";
+    } else {
+      suffix = state.sort === "rank" ? " · 按总 Star 降序" : (state.sort === "delta" ? " · 按较上次新增排序" : " · 按 Fork 数排序");
+    }
+    summaryEl.textContent = (filtered.length === TOTAL && !state.query.trim() && state.language === "__all" ? "全部 " : "显示 ") + filtered.length + " 个项目" + suffix;
+  }
+
+  function apply() {
+    searchBox.classList.toggle("has-value", state.query.length > 0);
+    updateChipState();
+    render();
+  }
+
+  chipsEl.addEventListener("click", function (event) {
+    var chip = event.target.closest(".chip");
+    if (!chip) return;
+    state.language = chip.getAttribute("data-lang") || "__all";
+    apply();
+  });
+
+  searchInput.addEventListener("input", function () {
+    state.query = searchInput.value || "";
+    apply();
+  });
+
+  clearBtn.addEventListener("click", function () {
+    searchInput.value = "";
+    state.query = "";
+    searchInput.focus();
+    apply();
+  });
+
+  sortSelect.addEventListener("change", function () {
+    state.sort = sortSelect.value;
+    apply();
+  });
+
+  resetBtn.addEventListener("click", function () {
+    state.query = "";
+    state.language = "__all";
+    state.sort = "rank";
+    searchInput.value = "";
+    sortSelect.value = "rank";
+    apply();
+  });
+
+  document.addEventListener("keydown", function (event) {
+    var target = event.target;
+    var typing = target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.tagName === "SELECT" || target.isContentEditable);
+    if (event.key === "/" && !typing && !event.metaKey && !event.ctrlKey && !event.altKey) {
+      event.preventDefault();
+      searchInput.focus();
+      return;
+    }
+    if (event.key === "Escape" && target === searchInput && searchInput.value) {
+      searchInput.value = "";
+      state.query = "";
+      apply();
+    }
+  });
+
+  // Theme toggle
+  var themeToggle = $("themeToggle");
+  function syncThemeUi() {
+    var dark = document.documentElement.dataset.theme === "dark";
+    themeToggle.setAttribute("aria-label", dark ? "切换到浅色模式" : "切换到深色模式");
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", dark ? "#0e100f" : "#f4f1ea");
+  }
+  themeToggle.addEventListener("click", function () {
+    var next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem("top100-theme", next); } catch (error) {}
+    syncThemeUi();
+  });
+  syncThemeUi();
+
+  // Back to top
+  var ticking = false;
+  window.addEventListener("scroll", function () {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(function () {
+      toTop.classList.toggle("visible", window.scrollY > 700);
+      ticking = false;
+    });
+  }, { passive: true });
+  toTop.addEventListener("click", function () {
+    window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+  });
+
+  renderChips();
+  apply();
+})();
+</script>
+</body>
+</html>
